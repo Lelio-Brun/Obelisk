@@ -278,19 +278,17 @@ Parameters shadow global symbols, including across merged files.
   $ obelisk ../merge1.mly ../merge2.mly
   <foo> ::= epsilon
   
-  <liste(X)> ::= A <foo> X
+  <liste(X_0)> ::= A <foo> X_0
+                 | X_0 <X> <liste(X_0)>
   
   <main> ::= <liste(B)>
   
   <X> ::= C
   
-  <liste(foo)> ::= foo <X> <liste(foo)>
-  
   
   $ obelisk latex ../merge1.mly ../merge2.mly | grep 'liste{}(' | grep gramdef
-  \liste{}(X)& \gramdef & \A*{} \foo*{} X
+  \liste{}(X\_0)& \gramdef & \A*{} \foo*{} X\_0\\
   \main{}& \gramdef & \gramfunc{\liste{}(\B*{})}
-  \liste{}(foo)& \gramdef & foo \X*{} \gramfunc{\liste{}(foo)}
 
   $ cat > parameter-shadows-token.mly <<'EOF'
   > %token X "x" Y
@@ -320,3 +318,23 @@ Parameters shadow global symbols, including across merged files.
           '&amp;&amp;'
           '&lt;b&gt;'
           '&amp;amp;'</td>
+
+A %public rule defined in several files is a single rule.
+  $ obelisk ../public-1.mly ../public-2.mly
+  <a> ::= T
+        | U
+  
+  <s> ::= T
+  
+  
+  $ obelisk ebnf ../merge1.mly ../merge2.mly
+  foo ::= 
+  
+  main ::= liste_0
+  
+  X ::= C
+  
+  liste_0 ::= A foo B
+            | B X liste_0
+  
+  

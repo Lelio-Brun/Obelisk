@@ -33,16 +33,16 @@ rule:
   | r=new_rule { r }
 
 old_rule:
-  flags? name=ident ATTRIBUTE* params=parameters(ident) COLON
+  flags=flags? name=ident ATTRIBUTE* params=parameters(ident) COLON
   optional_bar groups=separated_nonempty_list(BAR, group) merge_function?
   SEMICOLON*
-  { { name; params; groups } }
+  { { name; public = Option.value flags ~default:false; params; groups } }
 
 flags:
-  | PUBLIC        { () }
-  | INLINE        { () }
-  | PUBLIC INLINE { () }
-  | INLINE PUBLIC { () }
+  | PUBLIC        { true }
+  | INLINE        { false }
+  | PUBLIC INLINE { true }
+  | INLINE PUBLIC { true }
 
 optional_bar:
   /* epsilon */ %prec no_optional_bar
@@ -110,9 +110,9 @@ lax_actual:
 
 
 let new_rule :=
-  PUBLIC?; LET; name=LID; ATTRIBUTE*; params=parameters(ident);
+  public=boption(PUBLIC); LET; name=LID; ATTRIBUTE*; params=parameters(ident);
   binder; es=expression; merge_function?;
-  { { name; params; groups = [es] } }
+  { { name; public; params; groups = [es] } }
 
 let binder == COLONEQ | EQEQ
 

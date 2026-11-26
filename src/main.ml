@@ -72,13 +72,18 @@ let parse ((_, lexbuf) as fl) =
 let () =
   let lexbufs, print, close = get () in
   try
-    let s = map parse lexbufs |> concat in
+    let s = map parse lexbufs |> Join.join in
     let symbols = Scan.scan s in
     s |> Normalize.normalize
     |> Transform.transform symbols
     |> (if !mode = Plain EBNF then Specialize.specialize symbols else fun s -> s)
     |> Reduce.reduce !inline |> print symbols;
     close ()
-  with Sys_error s ->
-    eprintf "System Error: %s@." s;
-    exit 1
+  with
+  | Sys_error s ->
+      eprintf "System Error: %s@." s;
+      exit 1
+  | Join.Arity_mismatch r ->
+      eprintf
+        "Error: the definitions of %s have different numbers of parameters@." r;
+      exit 1

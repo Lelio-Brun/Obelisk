@@ -5,6 +5,7 @@ type spec = rule list
 
 and rule = {
   name : string;  (** The left-hand side of the rule. *)
+  public : bool;  (** Is the rule declared [%public]? *)
   params : string list;  (** The possible list of parameters. *)
   groups : group list;  (** The right-hand side of the rule. *)
 }
