@@ -3,6 +3,9 @@ open Format
 include MiniLatex
 
 let print_header symbols fmt =
+  (* simplebnf also uses [or-sym] as an l3regex replacement text, where a
+     command name starting with [c], [g] or [u] is an error: [zzz] is safe. *)
+  let or_sym = "zzz" ^ command "grambar" in
   documentclass (fun fmt ->
       fprintf fmt
         "%a@;\
@@ -15,7 +18,8 @@ let print_header symbols fmt =
          <0 2>\\end{bnf}@;\
          }@;\
          @;\
-         %a%a%a%a%a%a%a@;\
+         %a%a%a%a%a%a%a\\newcommand\\%s{\\%s}@;\
+         @;\
          @[<v 2>\\SetBNFConfig{@;\
          relation-sym-map={{::=}={\\%s}},@;\
          or-sym={\\%s}@]@;\
@@ -43,7 +47,7 @@ let print_header symbols fmt =
         ("grambaranon", 0, None, print_string' "\\ensuremath{|}")
         newcommand
         ("grameps", 0, None, print_string' "\\ensuremath{\\epsilon}")
-        (command "gramdef") (command "grambar"));
+        or_sym (command "grambar") (command "gramdef") or_sym);
   begin_document (fun _ -> ()) fmt symbols
 
 let def fmt = fprintf fmt " ::= "

@@ -430,10 +430,11 @@
   \newcommand\grambar{\ensuremath{|}}
   \newcommand\grambaranon{\ensuremath{|}}
   \newcommand\grameps{\ensuremath{\epsilon}}
+  \newcommand\zzzgrambar{\grambar}
   
   \SetBNFConfig{
     relation-sym-map={{::=}={\gramdef}},
-    or-sym={\grambar}
+    or-sym={\zzzgrambar}
   }
   
   \ExplSyntaxOn
