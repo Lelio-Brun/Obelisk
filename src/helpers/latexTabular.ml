@@ -9,13 +9,13 @@ let theme_without_captions fmt =
      \\DefTblrTemplate{conthead}{default}{}@;\
      \\DefTblrTemplate{contfoot}{default}{}@]@;\
      }@;"
-    grammarname
+    (grammarname ())
 
 let print_header symbols fmt =
   (* A [longtblr] loses its first row in a [standalone] preview page. *)
   let table, outer_spec =
     if use () then
-      ("longtblr", sprintf "[theme=%s, entry=none, label=none]" grammarname)
+      ("longtblr", sprintf "[theme=%s, entry=none, label=none]" (grammarname ()))
     else ("tblr", "")
   in
   documentclass (fun fmt ->
@@ -30,7 +30,8 @@ let print_header symbols fmt =
          %a%a%a%a%a%a%a%a@;"
         usepackage ("", "tabularray")
         (if use () then theme_without_captions else fun _ -> ())
-        grammarname table outer_spec (command "gramnonterm") table newcommand
+        (grammarname ()) table outer_spec (command "gramnonterm") table
+        newcommand
         ("gramsp", 0, None, print_string' "\\quad")
         newcommand
         ( "gramdef",

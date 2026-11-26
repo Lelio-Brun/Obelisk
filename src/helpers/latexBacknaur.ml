@@ -8,7 +8,7 @@ let print_header symbols fmt =
          \\newenvironment{%s}{\\begin{bnf*}}{\\end{bnf*}}@;\
          @;\
          %a%a%a%a%a%a%a%a@;"
-        usepackage ("[epsilon]", "backnaur") grammarname newcommand
+        usepackage ("[epsilon]", "backnaur") (grammarname ()) newcommand
         ("gramsp", 0, None, print_string' "\\ensuremath{\\bnfsp}")
         newcommand
         ("gramterm", 1, None, print_string' "\\bnfts{#1}")

@@ -1091,7 +1091,7 @@
 
   $ obelisk latex -prefix my -o grammar.tex -package definitions ../../src/parser.mly
   $ cat grammar.tex
-  \begin{obeliskgrammar}
+  \begin{myobeliskgrammar}
   \myspecification{}& \mygramdef & \mygramstar{\myrule*{}} \myEOF*{}
     \\
   
@@ -1213,7 +1213,7 @@
     & \mygrambar &\myQID*{}
     \\
   
-  \end{obeliskgrammar}
+  \end{myobeliskgrammar}
 
   $ cat definitions.sty
   \NeedsTeXFormat{LaTeX2e}
@@ -1222,14 +1222,14 @@
   \RequirePackage{xparse}
   \RequirePackage{tabularray}
   
-  \NewTblrTheme{obeliskgrammar}{
+  \NewTblrTheme{myobeliskgrammar}{
     \DefTblrTemplate{caption}{default}{}
     \DefTblrTemplate{capcont}{default}{}
     \DefTblrTemplate{conthead}{default}{}
     \DefTblrTemplate{contfoot}{default}{}
   }
-  \NewDocumentEnvironment{obeliskgrammar}{+b}{
-    \begin{longtblr}[theme=obeliskgrammar, entry=none, label=none]{colspec={@{}r@{}c@{}X@{}}, column{1}={cmd=\mygramnonterm}}
+  \NewDocumentEnvironment{myobeliskgrammar}{+b}{
+    \begin{longtblr}[theme=myobeliskgrammar, entry=none, label=none]{colspec={@{}r@{}c@{}X@{}}, column{1}={cmd=\mygramnonterm}}
     #1
     \end{longtblr}
   }{}

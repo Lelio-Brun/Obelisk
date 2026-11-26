@@ -67,7 +67,7 @@ let valid x =
 
 let pre () = valid !prefix
 let command x = pre () ^ valid x
-let grammarname = command "obeliskgrammar"
+let grammarname () = command "obeliskgrammar"
 
 let begin_document misc fmt symbols =
   let commands symbols =
@@ -132,7 +132,7 @@ let begin_document misc fmt symbols =
     pre pre pre pre pre pre pre pre pre pre;
   fprintf fmt "%s%t\\begin{%s}@;"
     (if use () then "" else "\n\n\\begin{document}\n\n")
-    misc grammarname
+    misc (grammarname ())
 
 let newcommand fmt (x, n, o, cmd) =
   fprintf fmt "\\newcommand\\%s%s%a%a{%t}@;" (pre ()) x
@@ -142,7 +142,7 @@ let newcommand fmt (x, n, o, cmd) =
     o cmd
 
 let end_document fmt =
-  fprintf fmt "\\end{%s}%s@]@." grammarname
+  fprintf fmt "\\end{%s}%s@]@." (grammarname ())
     (if use () then "" else "\n\n\\end{document}")
 
 let print_footer = end_document

@@ -25,7 +25,7 @@ let print_header symbols fmt =
          or-sym={\\%s}@]@;\
          }@;\
          @;"
-        usepackage ("", "simplebnf") grammarname (command "gramnonterm")
+        usepackage ("", "simplebnf") (grammarname ()) (command "gramnonterm")
         newcommand
         ("gramterm", 1, None, print_string' "#1")
         newcommand

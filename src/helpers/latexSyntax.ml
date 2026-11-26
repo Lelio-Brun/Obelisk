@@ -30,7 +30,7 @@ let print_header symbols fmt =
          \\newlength{\\%s}@;\
          \\settowidth{\\%s}{\\synt{%s} \\%s{} }@;\
          @;"
-        usepackage ("", "syntax") grammarname newcommand
+        usepackage ("", "syntax") (grammarname ()) newcommand
         ("gramterm", 1, None, print_string' "\\lit{#1}")
         newcommand
         ("gramnonterm", 1, None, print_string' "\\synt{#1}")
