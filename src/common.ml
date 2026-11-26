@@ -22,6 +22,9 @@ module type SYMBOLS = sig
   val def_fun : string -> string list -> t -> t
   (** Add a functional non terminal along with its parameters to the symbols. *)
 
+  val remove : string -> t -> t
+  (** Remove a symbol, e.g. to let a rule's parameters shadow global symbols. *)
+
   val terminals : t -> string list
   (** Get the list of terminals. *)
 
@@ -73,6 +76,9 @@ module Symbols : SYMBOLS = struct
 
   (** See {!SYMBOLS.def_fun}. *)
   let def_fun x xs = add (Fun xs) x
+
+  (** See {!SYMBOLS.remove}. *)
+  let remove = M.remove
 
   (** See {!SYMBOLS.terminals}. *)
   let terminals m =

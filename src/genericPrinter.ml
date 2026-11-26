@@ -139,6 +139,7 @@ module Make (H : HELPER) : PRINTER = struct
         (fun fmt -> H.print_string fmt ")")
         fmt params
     in
+    let symbols = List.fold_right Common.Symbols.remove params symbols in
     let print_prods fmt =
       print_sep (print_production symbols)
         (fun fmt -> fprintf fmt "%t%t" H.break H.prod_bar)

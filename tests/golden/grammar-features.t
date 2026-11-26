@@ -269,3 +269,38 @@
   f_4 ::= C
   
   
+
+Parameters shadow global symbols, including across merged files.
+  $ obelisk ../merge1.mly ../merge2.mly
+  <foo> ::= epsilon
+  
+  <liste(X)> ::= A <foo> X
+  
+  <main> ::= <liste(B)>
+  
+  <X> ::= C
+  
+  <liste(foo)> ::= foo <X> <liste(foo)>
+  
+  
+  $ obelisk latex ../merge1.mly ../merge2.mly | grep 'liste{}(' | grep gramdef
+  \liste{}(X)& \gramdef & \A*{} \foo*{} X
+  \main{}& \gramdef & \gramfunc{\liste{}(\B*{})}
+  \liste{}(foo)& \gramdef & foo \X*{} \gramfunc{\liste{}(foo)}
+
+  $ cat > parameter-shadows-token.mly <<'EOF'
+  > %token X "x" Y
+  > %start <unit> main
+  > %%
+  > main: r(Y) X {}
+  > r(X): X {}
+  > EOF
+  $ obelisk parameter-shadows-token.mly
+  <main> ::= <r(Y)> 'x'
+  
+  <r(X)> ::= X
+  
+  
+  $ obelisk latex parameter-shadows-token.mly | grep '& \\gramdef'
+  \main{}& \gramdef & \gramfunc{\r{}(\Y*{})} \X*{}
+  \r{}(X)& \gramdef & X

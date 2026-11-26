@@ -26,7 +26,9 @@ let print_symbol_aux symbols opening closing print_params fmt s =
   let s =
     let t = token_name s in
     match token_alias t with
-    | Some a when not !Options.no_aliases -> "'" ^ a ^ "'"
+    | Some a when Common.Symbols.is_symbol s symbols && not !Options.no_aliases
+      ->
+        "'" ^ a ^ "'"
     | _ -> t
   in
   fprintf fmt "%t%a%t%t"
