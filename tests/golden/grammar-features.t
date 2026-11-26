@@ -115,13 +115,17 @@
   
 
   $ obelisk latex ../forbid_end.mly | grep -i "endif"
+  \gramcheck\ENDIF
   \NewDocumentCommand\ENDIF{s}{\def\tmp{ENDIF}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
-  \NewDocumentCommand\zzzendif{s}{\def\tmp{endif}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
-  \zzzendif{}& \gramdef & \END*{}\\
+  \gramcheck\endif
+  \NewDocumentCommand\endif{s}{\def\tmp{endif}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \endif{}& \gramdef & \END*{}\\
     & \grambar &\ENDIF*{}
 
   $ obelisk latex -prefix my ../forbid_end.mly | grep -i "endif"
+  \mygramcheck\myENDIF
   \NewDocumentCommand\myENDIF{s}{\def\tmp{ENDIF}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myendif
   \NewDocumentCommand\myendif{s}{\def\tmp{endif}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
   \myendif{}& \mygramdef & \myEND*{}\\
     & \mygrambar &\myENDIF*{}

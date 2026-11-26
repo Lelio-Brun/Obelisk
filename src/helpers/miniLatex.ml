@@ -63,12 +63,7 @@ let valid x =
   let clear_underscore s =
     Re.Str.global_replace (Re.Str.regexp "_") "UNDERSCORE" s
   in
-  let forbid_end x =
-    if !prefix = "" && Re.Str.string_match (Re.Str.regexp "end") x 0 then
-      "zzz" ^ x
-    else x
-  in
-  x |> roman |> clear_underscore |> forbid_end
+  x |> roman |> clear_underscore
 
 let pre () = valid !prefix
 let command x = pre () ^ valid x
@@ -90,10 +85,20 @@ let begin_document misc fmt symbols =
         s;
       Buffer.contents b
     in
+    let check = pre () ^ "gramcheck" in
+    let pp_check fmt =
+      fprintf fmt
+        "\\ExplSyntaxOn@;\
+         \\newcommand\\%s[1]{\\cs_if_free:NF #1 \
+         {\\PackageError{obelisk}{\\string#1~is~already~defined;~rerun~Obelisk~with~a~(different)~-prefix}{}}}@;\
+         \\ExplSyntaxOff@;"
+        check
+    in
     let pp_symbol_cmd star_cmd fmt (name, text) =
       fprintf fmt
-        "\\NewDocumentCommand\\%s{s}{\\def\\tmp{%s}\\IfBooleanTF#1{\\%s{\\tmp}}{\\tmp}}@;"
-        (command name) (escape text) (command star_cmd)
+        "\\%s\\%s@;\
+         \\NewDocumentCommand\\%s{s}{\\def\\tmp{%s}\\IfBooleanTF#1{\\%s{\\tmp}}{\\tmp}}@;"
+        check (command name) (command name) (escape text) (command star_cmd)
     in
     let pp_symbol_cmds star_cmd =
       pp_print_list ~pp_sep:(fun _ () -> ()) (pp_symbol_cmd star_cmd)
@@ -105,7 +110,7 @@ let begin_document misc fmt symbols =
       |> List.map token_name
       |> List.sort_uniq String.compare
     in
-    fprintf !formatter_package "%a%a%a@;"
+    fprintf !formatter_package "%t%a%a%a@;" pp_check
       (pp_symbol_cmds "gramterm")
       (List.map as_alias tokens)
       (pp_symbol_cmds "gramnonterm")

@@ -173,55 +173,108 @@
   \newcommand\gramfunc[1]{\gramnonterm{#1}}
   \newcommand\gramterm[1]{#1}
   
+  \ExplSyntaxOn
+  \newcommand\gramcheck[1]{\cs_if_free:NF #1 {\PackageError{obelisk}{\string#1~is~already~defined;~rerun~Obelisk~with~a~(different)~-prefix}{}}}
+  \ExplSyntaxOff
+  \gramcheck\ACTION
   \NewDocumentCommand\ACTION{s}{\def\tmp{ACTION}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\ATTRIBUTE
   \NewDocumentCommand\ATTRIBUTE{s}{\def\tmp{ATTRIBUTE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\BAR
   \NewDocumentCommand\BAR{s}{\def\tmp{BAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COLON
   \NewDocumentCommand\COLON{s}{\def\tmp{COLON}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COLONEQ
   \NewDocumentCommand\COLONEQ{s}{\def\tmp{COLONEQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COMMA
   \NewDocumentCommand\COMMA{s}{\def\tmp{COMMA}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EOF
   \NewDocumentCommand\EOF{s}{\def\tmp{EOF}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EQ
   \NewDocumentCommand\EQ{s}{\def\tmp{EQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EQEQ
   \NewDocumentCommand\EQEQ{s}{\def\tmp{EQEQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\INLINE
   \NewDocumentCommand\INLINE{s}{\def\tmp{INLINE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LET
   \NewDocumentCommand\LET{s}{\def\tmp{LET}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LID
   \NewDocumentCommand\LID{s}{\def\tmp{LID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LPAR
   \NewDocumentCommand\LPAR{s}{\def\tmp{LPAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\MERGE
   \NewDocumentCommand\MERGE{s}{\def\tmp{MERGE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\OPT
   \NewDocumentCommand\OPT{s}{\def\tmp{OPT}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PLUS
   \NewDocumentCommand\PLUS{s}{\def\tmp{PLUS}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\POINTFREEACTION
   \NewDocumentCommand\POINTFREEACTION{s}{\def\tmp{POINTFREEACTION}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PREC
   \NewDocumentCommand\PREC{s}{\def\tmp{PREC}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PUBLIC
   \NewDocumentCommand\PUBLIC{s}{\def\tmp{PUBLIC}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\QID
   \NewDocumentCommand\QID{s}{\def\tmp{QID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\RPAR
   \NewDocumentCommand\RPAR{s}{\def\tmp{RPAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\SEMICOLON
   \NewDocumentCommand\SEMICOLON{s}{\def\tmp{SEMICOLON}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\STAR
   \NewDocumentCommand\STAR{s}{\def\tmp{STAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\TILDE
   \NewDocumentCommand\TILDE{s}{\def\tmp{TILDE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\UID
   \NewDocumentCommand\UID{s}{\def\tmp{UID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\UNDERSCORE
   \NewDocumentCommand\UNDERSCORE{s}{\def\tmp{UNDERSCORE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\action
   \NewDocumentCommand\action{s}{\def\tmp{action}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\actionUNDERSCOREexpression
   \NewDocumentCommand\actionUNDERSCOREexpression{s}{\def\tmp{action\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\actual
   \NewDocumentCommand\actual{s}{\def\tmp{actual}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\binder
   \NewDocumentCommand\binder{s}{\def\tmp{binder}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\expression
   \NewDocumentCommand\expression{s}{\def\tmp{expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\flags
   \NewDocumentCommand\flags{s}{\def\tmp{flags}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\group
   \NewDocumentCommand\group{s}{\def\tmp{group}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\ident
   \NewDocumentCommand\ident{s}{\def\tmp{ident}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\laxUNDERSCOREactual
   \NewDocumentCommand\laxUNDERSCOREactual{s}{\def\tmp{lax\_actual}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\mergeUNDERSCOREfunction
   \NewDocumentCommand\mergeUNDERSCOREfunction{s}{\def\tmp{merge\_function}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\modifier
   \NewDocumentCommand\modifier{s}{\def\tmp{modifier}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\newUNDERSCORErule
   \NewDocumentCommand\newUNDERSCORErule{s}{\def\tmp{new\_rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\oldUNDERSCORErule
   \NewDocumentCommand\oldUNDERSCORErule{s}{\def\tmp{old\_rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\optionalUNDERSCOREbar
   \NewDocumentCommand\optionalUNDERSCOREbar{s}{\def\tmp{optional\_bar}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\pattern
   \NewDocumentCommand\pattern{s}{\def\tmp{pattern}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\precedence
   \NewDocumentCommand\precedence{s}{\def\tmp{precedence}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\producer
   \NewDocumentCommand\producer{s}{\def\tmp{producer}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\production
   \NewDocumentCommand\production{s}{\def\tmp{production}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\rule
   \NewDocumentCommand\rule{s}{\def\tmp{rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\seqUNDERSCOREexpression
   \NewDocumentCommand\seqUNDERSCOREexpression{s}{\def\tmp{seq\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\specification
   \NewDocumentCommand\specification{s}{\def\tmp{specification}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\symbolUNDERSCOREexpression
   \NewDocumentCommand\symbolUNDERSCOREexpression{s}{\def\tmp{symbol\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\genericUNDERSCOREactual
   \NewDocumentCommand\genericUNDERSCOREactual{s}{\def\tmp{generic\_actual}\IfBooleanTF#1{\gramfunc{\tmp}}{\tmp}}
+  \gramcheck\parameters
   \NewDocumentCommand\parameters{s}{\def\tmp{parameters}\IfBooleanTF#1{\gramfunc{\tmp}}{\tmp}}
   
   \NewDocumentCommand\gramopt{sm}{\def\tmp{[#2]}\IfBooleanTF#1{\tmp}{\tmp}}
@@ -383,55 +436,108 @@
     or-sym={\grambar}
   }
   
+  \ExplSyntaxOn
+  \newcommand\gramcheck[1]{\cs_if_free:NF #1 {\PackageError{obelisk}{\string#1~is~already~defined;~rerun~Obelisk~with~a~(different)~-prefix}{}}}
+  \ExplSyntaxOff
+  \gramcheck\ACTION
   \NewDocumentCommand\ACTION{s}{\def\tmp{ACTION}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\ATTRIBUTE
   \NewDocumentCommand\ATTRIBUTE{s}{\def\tmp{ATTRIBUTE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\BAR
   \NewDocumentCommand\BAR{s}{\def\tmp{BAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COLON
   \NewDocumentCommand\COLON{s}{\def\tmp{COLON}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COLONEQ
   \NewDocumentCommand\COLONEQ{s}{\def\tmp{COLONEQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COMMA
   \NewDocumentCommand\COMMA{s}{\def\tmp{COMMA}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EOF
   \NewDocumentCommand\EOF{s}{\def\tmp{EOF}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EQ
   \NewDocumentCommand\EQ{s}{\def\tmp{EQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EQEQ
   \NewDocumentCommand\EQEQ{s}{\def\tmp{EQEQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\INLINE
   \NewDocumentCommand\INLINE{s}{\def\tmp{INLINE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LET
   \NewDocumentCommand\LET{s}{\def\tmp{LET}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LID
   \NewDocumentCommand\LID{s}{\def\tmp{LID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LPAR
   \NewDocumentCommand\LPAR{s}{\def\tmp{LPAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\MERGE
   \NewDocumentCommand\MERGE{s}{\def\tmp{MERGE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\OPT
   \NewDocumentCommand\OPT{s}{\def\tmp{OPT}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PLUS
   \NewDocumentCommand\PLUS{s}{\def\tmp{PLUS}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\POINTFREEACTION
   \NewDocumentCommand\POINTFREEACTION{s}{\def\tmp{POINTFREEACTION}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PREC
   \NewDocumentCommand\PREC{s}{\def\tmp{PREC}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PUBLIC
   \NewDocumentCommand\PUBLIC{s}{\def\tmp{PUBLIC}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\QID
   \NewDocumentCommand\QID{s}{\def\tmp{QID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\RPAR
   \NewDocumentCommand\RPAR{s}{\def\tmp{RPAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\SEMICOLON
   \NewDocumentCommand\SEMICOLON{s}{\def\tmp{SEMICOLON}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\STAR
   \NewDocumentCommand\STAR{s}{\def\tmp{STAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\TILDE
   \NewDocumentCommand\TILDE{s}{\def\tmp{TILDE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\UID
   \NewDocumentCommand\UID{s}{\def\tmp{UID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\UNDERSCORE
   \NewDocumentCommand\UNDERSCORE{s}{\def\tmp{UNDERSCORE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\action
   \NewDocumentCommand\action{s}{\def\tmp{action}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\actionUNDERSCOREexpression
   \NewDocumentCommand\actionUNDERSCOREexpression{s}{\def\tmp{action\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\actual
   \NewDocumentCommand\actual{s}{\def\tmp{actual}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\binder
   \NewDocumentCommand\binder{s}{\def\tmp{binder}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\expression
   \NewDocumentCommand\expression{s}{\def\tmp{expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\flags
   \NewDocumentCommand\flags{s}{\def\tmp{flags}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\group
   \NewDocumentCommand\group{s}{\def\tmp{group}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\ident
   \NewDocumentCommand\ident{s}{\def\tmp{ident}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\laxUNDERSCOREactual
   \NewDocumentCommand\laxUNDERSCOREactual{s}{\def\tmp{lax\_actual}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\mergeUNDERSCOREfunction
   \NewDocumentCommand\mergeUNDERSCOREfunction{s}{\def\tmp{merge\_function}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\modifier
   \NewDocumentCommand\modifier{s}{\def\tmp{modifier}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\newUNDERSCORErule
   \NewDocumentCommand\newUNDERSCORErule{s}{\def\tmp{new\_rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\oldUNDERSCORErule
   \NewDocumentCommand\oldUNDERSCORErule{s}{\def\tmp{old\_rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\optionalUNDERSCOREbar
   \NewDocumentCommand\optionalUNDERSCOREbar{s}{\def\tmp{optional\_bar}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\pattern
   \NewDocumentCommand\pattern{s}{\def\tmp{pattern}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\precedence
   \NewDocumentCommand\precedence{s}{\def\tmp{precedence}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\producer
   \NewDocumentCommand\producer{s}{\def\tmp{producer}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\production
   \NewDocumentCommand\production{s}{\def\tmp{production}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\rule
   \NewDocumentCommand\rule{s}{\def\tmp{rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\seqUNDERSCOREexpression
   \NewDocumentCommand\seqUNDERSCOREexpression{s}{\def\tmp{seq\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\specification
   \NewDocumentCommand\specification{s}{\def\tmp{specification}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\symbolUNDERSCOREexpression
   \NewDocumentCommand\symbolUNDERSCOREexpression{s}{\def\tmp{symbol\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\genericUNDERSCOREactual
   \NewDocumentCommand\genericUNDERSCOREactual{s}{\def\tmp{generic\_actual}\IfBooleanTF#1{\gramfunc{\tmp}}{\tmp}}
+  \gramcheck\parameters
   \NewDocumentCommand\parameters{s}{\def\tmp{parameters}\IfBooleanTF#1{\gramfunc{\tmp}}{\tmp}}
   
   \NewDocumentCommand\gramopt{sm}{\def\tmp{[#2]}\IfBooleanTF#1{\tmp}{\tmp}}
@@ -557,55 +663,108 @@
   \newlength{\grammaxindent}
   \settowidth{\grammaxindent}{\synt{generic\_actual(A, B)} \gramdef{} }
   
+  \ExplSyntaxOn
+  \newcommand\gramcheck[1]{\cs_if_free:NF #1 {\PackageError{obelisk}{\string#1~is~already~defined;~rerun~Obelisk~with~a~(different)~-prefix}{}}}
+  \ExplSyntaxOff
+  \gramcheck\ACTION
   \NewDocumentCommand\ACTION{s}{\def\tmp{ACTION}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\ATTRIBUTE
   \NewDocumentCommand\ATTRIBUTE{s}{\def\tmp{ATTRIBUTE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\BAR
   \NewDocumentCommand\BAR{s}{\def\tmp{BAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COLON
   \NewDocumentCommand\COLON{s}{\def\tmp{COLON}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COLONEQ
   \NewDocumentCommand\COLONEQ{s}{\def\tmp{COLONEQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COMMA
   \NewDocumentCommand\COMMA{s}{\def\tmp{COMMA}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EOF
   \NewDocumentCommand\EOF{s}{\def\tmp{EOF}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EQ
   \NewDocumentCommand\EQ{s}{\def\tmp{EQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EQEQ
   \NewDocumentCommand\EQEQ{s}{\def\tmp{EQEQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\INLINE
   \NewDocumentCommand\INLINE{s}{\def\tmp{INLINE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LET
   \NewDocumentCommand\LET{s}{\def\tmp{LET}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LID
   \NewDocumentCommand\LID{s}{\def\tmp{LID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LPAR
   \NewDocumentCommand\LPAR{s}{\def\tmp{LPAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\MERGE
   \NewDocumentCommand\MERGE{s}{\def\tmp{MERGE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\OPT
   \NewDocumentCommand\OPT{s}{\def\tmp{OPT}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PLUS
   \NewDocumentCommand\PLUS{s}{\def\tmp{PLUS}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\POINTFREEACTION
   \NewDocumentCommand\POINTFREEACTION{s}{\def\tmp{POINTFREEACTION}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PREC
   \NewDocumentCommand\PREC{s}{\def\tmp{PREC}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PUBLIC
   \NewDocumentCommand\PUBLIC{s}{\def\tmp{PUBLIC}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\QID
   \NewDocumentCommand\QID{s}{\def\tmp{QID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\RPAR
   \NewDocumentCommand\RPAR{s}{\def\tmp{RPAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\SEMICOLON
   \NewDocumentCommand\SEMICOLON{s}{\def\tmp{SEMICOLON}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\STAR
   \NewDocumentCommand\STAR{s}{\def\tmp{STAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\TILDE
   \NewDocumentCommand\TILDE{s}{\def\tmp{TILDE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\UID
   \NewDocumentCommand\UID{s}{\def\tmp{UID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\UNDERSCORE
   \NewDocumentCommand\UNDERSCORE{s}{\def\tmp{UNDERSCORE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\action
   \NewDocumentCommand\action{s}{\def\tmp{action}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\actionUNDERSCOREexpression
   \NewDocumentCommand\actionUNDERSCOREexpression{s}{\def\tmp{action\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\actual
   \NewDocumentCommand\actual{s}{\def\tmp{actual}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\binder
   \NewDocumentCommand\binder{s}{\def\tmp{binder}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\expression
   \NewDocumentCommand\expression{s}{\def\tmp{expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\flags
   \NewDocumentCommand\flags{s}{\def\tmp{flags}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\group
   \NewDocumentCommand\group{s}{\def\tmp{group}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\ident
   \NewDocumentCommand\ident{s}{\def\tmp{ident}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\laxUNDERSCOREactual
   \NewDocumentCommand\laxUNDERSCOREactual{s}{\def\tmp{lax\_actual}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\mergeUNDERSCOREfunction
   \NewDocumentCommand\mergeUNDERSCOREfunction{s}{\def\tmp{merge\_function}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\modifier
   \NewDocumentCommand\modifier{s}{\def\tmp{modifier}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\newUNDERSCORErule
   \NewDocumentCommand\newUNDERSCORErule{s}{\def\tmp{new\_rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\oldUNDERSCORErule
   \NewDocumentCommand\oldUNDERSCORErule{s}{\def\tmp{old\_rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\optionalUNDERSCOREbar
   \NewDocumentCommand\optionalUNDERSCOREbar{s}{\def\tmp{optional\_bar}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\pattern
   \NewDocumentCommand\pattern{s}{\def\tmp{pattern}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\precedence
   \NewDocumentCommand\precedence{s}{\def\tmp{precedence}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\producer
   \NewDocumentCommand\producer{s}{\def\tmp{producer}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\production
   \NewDocumentCommand\production{s}{\def\tmp{production}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\rule
   \NewDocumentCommand\rule{s}{\def\tmp{rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\seqUNDERSCOREexpression
   \NewDocumentCommand\seqUNDERSCOREexpression{s}{\def\tmp{seq\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\specification
   \NewDocumentCommand\specification{s}{\def\tmp{specification}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\symbolUNDERSCOREexpression
   \NewDocumentCommand\symbolUNDERSCOREexpression{s}{\def\tmp{symbol\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\genericUNDERSCOREactual
   \NewDocumentCommand\genericUNDERSCOREactual{s}{\def\tmp{generic\_actual}\IfBooleanTF#1{\gramfunc{\tmp}}{\tmp}}
+  \gramcheck\parameters
   \NewDocumentCommand\parameters{s}{\def\tmp{parameters}\IfBooleanTF#1{\gramfunc{\tmp}}{\tmp}}
   
   \NewDocumentCommand\gramopt{sm}{\def\tmp{[#2]}\IfBooleanTF#1{\tmp}{\tmp}}
@@ -736,55 +895,108 @@
   \newcommand\grambar{\hspace*{-2.5em}\bnfor\hspace*{1.2em}}
   \newcommand\grambaranon{\ensuremath{\bnfor}}
   
+  \ExplSyntaxOn
+  \newcommand\gramcheck[1]{\cs_if_free:NF #1 {\PackageError{obelisk}{\string#1~is~already~defined;~rerun~Obelisk~with~a~(different)~-prefix}{}}}
+  \ExplSyntaxOff
+  \gramcheck\ACTION
   \NewDocumentCommand\ACTION{s}{\def\tmp{ACTION}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\ATTRIBUTE
   \NewDocumentCommand\ATTRIBUTE{s}{\def\tmp{ATTRIBUTE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\BAR
   \NewDocumentCommand\BAR{s}{\def\tmp{BAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COLON
   \NewDocumentCommand\COLON{s}{\def\tmp{COLON}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COLONEQ
   \NewDocumentCommand\COLONEQ{s}{\def\tmp{COLONEQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\COMMA
   \NewDocumentCommand\COMMA{s}{\def\tmp{COMMA}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EOF
   \NewDocumentCommand\EOF{s}{\def\tmp{EOF}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EQ
   \NewDocumentCommand\EQ{s}{\def\tmp{EQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\EQEQ
   \NewDocumentCommand\EQEQ{s}{\def\tmp{EQEQ}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\INLINE
   \NewDocumentCommand\INLINE{s}{\def\tmp{INLINE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LET
   \NewDocumentCommand\LET{s}{\def\tmp{LET}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LID
   \NewDocumentCommand\LID{s}{\def\tmp{LID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\LPAR
   \NewDocumentCommand\LPAR{s}{\def\tmp{LPAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\MERGE
   \NewDocumentCommand\MERGE{s}{\def\tmp{MERGE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\OPT
   \NewDocumentCommand\OPT{s}{\def\tmp{OPT}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PLUS
   \NewDocumentCommand\PLUS{s}{\def\tmp{PLUS}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\POINTFREEACTION
   \NewDocumentCommand\POINTFREEACTION{s}{\def\tmp{POINTFREEACTION}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PREC
   \NewDocumentCommand\PREC{s}{\def\tmp{PREC}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\PUBLIC
   \NewDocumentCommand\PUBLIC{s}{\def\tmp{PUBLIC}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\QID
   \NewDocumentCommand\QID{s}{\def\tmp{QID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\RPAR
   \NewDocumentCommand\RPAR{s}{\def\tmp{RPAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\SEMICOLON
   \NewDocumentCommand\SEMICOLON{s}{\def\tmp{SEMICOLON}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\STAR
   \NewDocumentCommand\STAR{s}{\def\tmp{STAR}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\TILDE
   \NewDocumentCommand\TILDE{s}{\def\tmp{TILDE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\UID
   \NewDocumentCommand\UID{s}{\def\tmp{UID}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\UNDERSCORE
   \NewDocumentCommand\UNDERSCORE{s}{\def\tmp{UNDERSCORE}\IfBooleanTF#1{\gramterm{\tmp}}{\tmp}}
+  \gramcheck\action
   \NewDocumentCommand\action{s}{\def\tmp{action}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\actionUNDERSCOREexpression
   \NewDocumentCommand\actionUNDERSCOREexpression{s}{\def\tmp{action\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\actual
   \NewDocumentCommand\actual{s}{\def\tmp{actual}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\binder
   \NewDocumentCommand\binder{s}{\def\tmp{binder}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\expression
   \NewDocumentCommand\expression{s}{\def\tmp{expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\flags
   \NewDocumentCommand\flags{s}{\def\tmp{flags}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\group
   \NewDocumentCommand\group{s}{\def\tmp{group}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\ident
   \NewDocumentCommand\ident{s}{\def\tmp{ident}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\laxUNDERSCOREactual
   \NewDocumentCommand\laxUNDERSCOREactual{s}{\def\tmp{lax\_actual}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\mergeUNDERSCOREfunction
   \NewDocumentCommand\mergeUNDERSCOREfunction{s}{\def\tmp{merge\_function}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\modifier
   \NewDocumentCommand\modifier{s}{\def\tmp{modifier}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\newUNDERSCORErule
   \NewDocumentCommand\newUNDERSCORErule{s}{\def\tmp{new\_rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\oldUNDERSCORErule
   \NewDocumentCommand\oldUNDERSCORErule{s}{\def\tmp{old\_rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\optionalUNDERSCOREbar
   \NewDocumentCommand\optionalUNDERSCOREbar{s}{\def\tmp{optional\_bar}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\pattern
   \NewDocumentCommand\pattern{s}{\def\tmp{pattern}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\precedence
   \NewDocumentCommand\precedence{s}{\def\tmp{precedence}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\producer
   \NewDocumentCommand\producer{s}{\def\tmp{producer}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\production
   \NewDocumentCommand\production{s}{\def\tmp{production}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\rule
   \NewDocumentCommand\rule{s}{\def\tmp{rule}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\seqUNDERSCOREexpression
   \NewDocumentCommand\seqUNDERSCOREexpression{s}{\def\tmp{seq\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\specification
   \NewDocumentCommand\specification{s}{\def\tmp{specification}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\symbolUNDERSCOREexpression
   \NewDocumentCommand\symbolUNDERSCOREexpression{s}{\def\tmp{symbol\_expression}\IfBooleanTF#1{\gramnonterm{\tmp}}{\tmp}}
+  \gramcheck\genericUNDERSCOREactual
   \NewDocumentCommand\genericUNDERSCOREactual{s}{\def\tmp{generic\_actual}\IfBooleanTF#1{\gramfunc{\tmp}}{\tmp}}
+  \gramcheck\parameters
   \NewDocumentCommand\parameters{s}{\def\tmp{parameters}\IfBooleanTF#1{\gramfunc{\tmp}}{\tmp}}
   
   \NewDocumentCommand\gramopt{sm}{\def\tmp{[#2]}\IfBooleanTF#1{\tmp}{\tmp}}
@@ -1030,55 +1242,108 @@
   \newcommand\mygramfunc[1]{\mygramnonterm{#1}}
   \newcommand\mygramterm[1]{#1}
   
+  \ExplSyntaxOn
+  \newcommand\mygramcheck[1]{\cs_if_free:NF #1 {\PackageError{obelisk}{\string#1~is~already~defined;~rerun~Obelisk~with~a~(different)~-prefix}{}}}
+  \ExplSyntaxOff
+  \mygramcheck\myACTION
   \NewDocumentCommand\myACTION{s}{\def\tmp{ACTION}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myATTRIBUTE
   \NewDocumentCommand\myATTRIBUTE{s}{\def\tmp{ATTRIBUTE}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myBAR
   \NewDocumentCommand\myBAR{s}{\def\tmp{BAR}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myCOLON
   \NewDocumentCommand\myCOLON{s}{\def\tmp{COLON}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myCOLONEQ
   \NewDocumentCommand\myCOLONEQ{s}{\def\tmp{COLONEQ}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myCOMMA
   \NewDocumentCommand\myCOMMA{s}{\def\tmp{COMMA}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myEOF
   \NewDocumentCommand\myEOF{s}{\def\tmp{EOF}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myEQ
   \NewDocumentCommand\myEQ{s}{\def\tmp{EQ}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myEQEQ
   \NewDocumentCommand\myEQEQ{s}{\def\tmp{EQEQ}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myINLINE
   \NewDocumentCommand\myINLINE{s}{\def\tmp{INLINE}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myLET
   \NewDocumentCommand\myLET{s}{\def\tmp{LET}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myLID
   \NewDocumentCommand\myLID{s}{\def\tmp{LID}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myLPAR
   \NewDocumentCommand\myLPAR{s}{\def\tmp{LPAR}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myMERGE
   \NewDocumentCommand\myMERGE{s}{\def\tmp{MERGE}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myOPT
   \NewDocumentCommand\myOPT{s}{\def\tmp{OPT}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myPLUS
   \NewDocumentCommand\myPLUS{s}{\def\tmp{PLUS}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myPOINTFREEACTION
   \NewDocumentCommand\myPOINTFREEACTION{s}{\def\tmp{POINTFREEACTION}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myPREC
   \NewDocumentCommand\myPREC{s}{\def\tmp{PREC}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myPUBLIC
   \NewDocumentCommand\myPUBLIC{s}{\def\tmp{PUBLIC}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myQID
   \NewDocumentCommand\myQID{s}{\def\tmp{QID}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myRPAR
   \NewDocumentCommand\myRPAR{s}{\def\tmp{RPAR}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\mySEMICOLON
   \NewDocumentCommand\mySEMICOLON{s}{\def\tmp{SEMICOLON}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\mySTAR
   \NewDocumentCommand\mySTAR{s}{\def\tmp{STAR}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myTILDE
   \NewDocumentCommand\myTILDE{s}{\def\tmp{TILDE}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myUID
   \NewDocumentCommand\myUID{s}{\def\tmp{UID}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myUNDERSCORE
   \NewDocumentCommand\myUNDERSCORE{s}{\def\tmp{UNDERSCORE}\IfBooleanTF#1{\mygramterm{\tmp}}{\tmp}}
+  \mygramcheck\myaction
   \NewDocumentCommand\myaction{s}{\def\tmp{action}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myactionUNDERSCOREexpression
   \NewDocumentCommand\myactionUNDERSCOREexpression{s}{\def\tmp{action\_expression}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myactual
   \NewDocumentCommand\myactual{s}{\def\tmp{actual}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\mybinder
   \NewDocumentCommand\mybinder{s}{\def\tmp{binder}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myexpression
   \NewDocumentCommand\myexpression{s}{\def\tmp{expression}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myflags
   \NewDocumentCommand\myflags{s}{\def\tmp{flags}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\mygroup
   \NewDocumentCommand\mygroup{s}{\def\tmp{group}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myident
   \NewDocumentCommand\myident{s}{\def\tmp{ident}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\mylaxUNDERSCOREactual
   \NewDocumentCommand\mylaxUNDERSCOREactual{s}{\def\tmp{lax\_actual}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\mymergeUNDERSCOREfunction
   \NewDocumentCommand\mymergeUNDERSCOREfunction{s}{\def\tmp{merge\_function}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\mymodifier
   \NewDocumentCommand\mymodifier{s}{\def\tmp{modifier}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\mynewUNDERSCORErule
   \NewDocumentCommand\mynewUNDERSCORErule{s}{\def\tmp{new\_rule}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myoldUNDERSCORErule
   \NewDocumentCommand\myoldUNDERSCORErule{s}{\def\tmp{old\_rule}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myoptionalUNDERSCOREbar
   \NewDocumentCommand\myoptionalUNDERSCOREbar{s}{\def\tmp{optional\_bar}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\mypattern
   \NewDocumentCommand\mypattern{s}{\def\tmp{pattern}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myprecedence
   \NewDocumentCommand\myprecedence{s}{\def\tmp{precedence}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myproducer
   \NewDocumentCommand\myproducer{s}{\def\tmp{producer}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myproduction
   \NewDocumentCommand\myproduction{s}{\def\tmp{production}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myrule
   \NewDocumentCommand\myrule{s}{\def\tmp{rule}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myseqUNDERSCOREexpression
   \NewDocumentCommand\myseqUNDERSCOREexpression{s}{\def\tmp{seq\_expression}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\myspecification
   \NewDocumentCommand\myspecification{s}{\def\tmp{specification}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\mysymbolUNDERSCOREexpression
   \NewDocumentCommand\mysymbolUNDERSCOREexpression{s}{\def\tmp{symbol\_expression}\IfBooleanTF#1{\mygramnonterm{\tmp}}{\tmp}}
+  \mygramcheck\mygenericUNDERSCOREactual
   \NewDocumentCommand\mygenericUNDERSCOREactual{s}{\def\tmp{generic\_actual}\IfBooleanTF#1{\mygramfunc{\tmp}}{\tmp}}
+  \mygramcheck\myparameters
   \NewDocumentCommand\myparameters{s}{\def\tmp{parameters}\IfBooleanTF#1{\mygramfunc{\tmp}}{\tmp}}
   
   \NewDocumentCommand\mygramopt{sm}{\def\tmp{[#2]}\IfBooleanTF#1{\tmp}{\tmp}}

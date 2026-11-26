@@ -183,9 +183,7 @@ These two files are then intended to be included in a user-provided main LaTeX f
 ```
 
 To avoid name clashes, in particular when using the `-package` option and, e.g., importing multiple grammars with the same LaTeX command names, or in the case where one of the syntax construction names matches one already defined LaTeX macro, you can specify a common prefix for the commands with the option `-prefix <myprefix>`.
-
-> [!WARNING]
-> As `end`-beginning commands are forbidden in LaTeX, commands created from rules with names beginning with `end` are automatically prefixed with `zzz`.
+When such a clash happens, compiling the output stops with an error naming the already defined command.
 
 #### HTML
 The HTML file uses an internal CSS stylesheet that allows customizing the output (in a poorer way than in the `latex` mode).
