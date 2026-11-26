@@ -19,12 +19,8 @@ let from start_p end_p = { start_p; end_p }
 let err_loc file { start_p; end_p } =
   let l = start_p.pos_lnum in
   let start_c = start_p.pos_cnum - start_p.pos_bol in
-  let end_c = end_p.pos_cnum - end_p.pos_bol - 1 in
-  if start_c = end_c then
-    eprintf "File \"%s\", line %d, character %d:@\n%s@." file l start_c
-  else
-    eprintf "File \"%s\", line %d, characters %d-%d:@\n%s@." file l start_c
-      end_c
+  let end_c = end_p.pos_cnum - start_p.pos_bol in
+  eprintf "File \"%s\", line %d, characters %d-%d:@\n%s@." file l start_c end_c
 
 (** Build an error location from the lexer buffer. *)
 let get_pos lexbuf = from (lexeme_start_p lexbuf) (lexeme_end_p lexbuf)
