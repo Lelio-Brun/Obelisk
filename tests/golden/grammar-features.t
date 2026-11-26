@@ -308,3 +308,15 @@ Parameters shadow global symbols, including across merged files.
   $ obelisk latex parameter-shadows-token.mly | grep '& \\gramdef'
   \main{}& \gramdef & \gramfunc{\r{}(\Y*{})} \X*{}
   \r{}(X)& \gramdef & X
+
+  $ cat > html-special-aliases.mly <<'EOF'
+  > %token LT "<" AND "&&" TAG "<b>" AMP "&amp;"
+  > %start <unit> main
+  > %%
+  > main: LT AND TAG AMP {}
+  > EOF
+  $ obelisk html -nocss html-special-aliases.mly | grep -A3 '<td>'
+          <td>'&lt;'
+          '&amp;&amp;'
+          '&lt;b&gt;'
+          '&amp;amp;'</td>

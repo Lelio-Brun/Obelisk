@@ -17,7 +17,7 @@ let print_rule_name_with opening closing print_params fmt name =
 let token_name s = Option.value (Hashtbl.find_opt Lexer.tokens s) ~default:s
 let token_alias t = Hashtbl.find_opt Lexer.aliases t
 
-let print_symbol_aux symbols opening closing print_params fmt s =
+let print_symbol_with escape symbols opening closing print_params fmt s =
   let is_def =
     match Common.Symbols.is_defined s symbols with
     | Some _ -> true
@@ -33,5 +33,7 @@ let print_symbol_aux symbols opening closing print_params fmt s =
   in
   fprintf fmt "%t%a%t%t"
     (if is_def then opening else fun _ -> ())
-    print_string s print_params
+    print_string (escape s) print_params
     (if is_def then closing else fun _ -> ())
+
+let print_symbol_aux = print_symbol_with Fun.id

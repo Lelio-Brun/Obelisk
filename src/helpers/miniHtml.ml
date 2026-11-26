@@ -1,6 +1,19 @@
 open Format
 include MiniHelper
 
+let escape s =
+  let b = Buffer.create (String.length s) in
+  String.iter
+    (function
+      | '&' -> Buffer.add_string b "&amp;"
+      | '<' -> Buffer.add_string b "&lt;"
+      | '>' -> Buffer.add_string b "&gt;"
+      | c -> Buffer.add_char b c)
+    s;
+  Buffer.contents b
+
+let print_symbol_aux = print_symbol_with escape
+
 let print_header_with_style fmt style =
   fprintf fmt
     "@[<v 0><!DOCTYPE html>@;\
