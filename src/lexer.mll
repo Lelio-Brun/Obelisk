@@ -3,8 +3,9 @@ open Printf
 open Lexing
 open Parser
 
-exception LexingError of string
-let error s = raise (LexingError s)
+exception LexingError of Position.position * string
+let error_at pos s = raise (LexingError (pos, s))
+let error lexbuf s = error_at (Position.get_pos lexbuf) s
 
 let newline lb p = new_line lb; p lb
 
@@ -39,8 +40,8 @@ let whitespace = [ ' ' '\t' '\n' ]
 
 rule main = parse
   | newline  { newline lexbuf main }
-  | "(*"     { ocaml_comment lexbuf; main lexbuf }
-  | "\""     { ocaml_string lexbuf; main lexbuf }
+  | "(*"     { ocaml_comment (Position.get_pos lexbuf) lexbuf; main lexbuf }
+  | "\""     { ocaml_string (Position.get_pos lexbuf) lexbuf; main lexbuf }
   | "'"      { ocaml_char lexbuf; main lexbuf }
   | "%token" { token_aliases lexbuf }
   | "%%"     { prologue := false; token lexbuf }
@@ -51,12 +52,12 @@ and token_aliases = parse
  | newline                                     { newline lexbuf token_aliases }
  | blank+                                      { token_aliases lexbuf }
  | (uid as t) blank* '"' (qid_body as a) '"'   { Hashtbl.add tokens a t; Hashtbl.add aliases t a; token_aliases lexbuf }
- | "(*"                                        { ocaml_comment lexbuf; token_aliases lexbuf }
- | "/*"                                        { c_comment lexbuf; token_aliases lexbuf }
+ | "(*"                                        { ocaml_comment (Position.get_pos lexbuf) lexbuf; token_aliases lexbuf }
+ | "/*"                                        { c_comment (Position.get_pos lexbuf) lexbuf; token_aliases lexbuf }
  | "//" [^ '\r' '\n']*                         { token_aliases lexbuf }
- | "\""                                        { ocaml_string lexbuf; token_aliases lexbuf }
+ | "\""                                        { ocaml_string (Position.get_pos lexbuf) lexbuf; token_aliases lexbuf }
  | "'"                                         { ocaml_char lexbuf; token_aliases lexbuf }
- | "[@"                                        { ignore (attribute lexbuf); token_aliases lexbuf }
+ | "[@"                                        { ignore (attribute (Position.get_pos lexbuf) lexbuf); token_aliases lexbuf }
  | "%token"                                    { token_aliases lexbuf }
  | "%%"                                        { prologue := false; token lexbuf }
  | "%"                                         { main lexbuf }
@@ -67,11 +68,11 @@ and token = parse
   | newline   { newline lexbuf token }
   | "%%"      { EOF }
   | blank+    { token lexbuf }
-  | "/*"      { c_comment lexbuf; token lexbuf }
+  | "/*"      { c_comment (Position.get_pos lexbuf) lexbuf; token lexbuf }
   | "//"      { cpp_comment lexbuf }
-  | "(*"      { ocaml_comment lexbuf; token lexbuf }
-  | "{"       { ocaml_code lexbuf }
-  | "<"       { pointfree_action lexbuf }
+  | "(*"      { ocaml_comment (Position.get_pos lexbuf) lexbuf; token lexbuf }
+  | "{"       { ocaml_code (Position.get_pos lexbuf) lexbuf }
+  | "<"       { pointfree_action (Position.get_pos lexbuf) lexbuf }
   | "("       { LPAR }
   | ")"       { RPAR }
   | "|"       { BAR }
@@ -91,29 +92,29 @@ and token = parse
   | "%prec"   { PREC }
   | "%merge"  { MERGE }
   | "let"     { LET }
-  | "[@"      { attribute lexbuf }
+  | "[@"      { attribute (Position.get_pos lexbuf) lexbuf }
   | eof       { EOF }
   | lid as s  { LID s }
   | uid as s  { UID s }
   | '"' (qid_body as s) '"' { QID s }
-  | _ as c    { error (sprintf "illegal character %C" c) }
+  | _ as c    { error lexbuf (sprintf "illegal character %C" c) }
 
-and ocaml_code = parse
-  | newline { newline lexbuf ocaml_code }
-  | "(*"    { ocaml_comment lexbuf; ocaml_code lexbuf }
-  | "\""    { ocaml_string lexbuf; ocaml_code lexbuf }
-  | "'"     { ocaml_char lexbuf; ocaml_code lexbuf }
+and ocaml_code start = parse
+  | newline { newline lexbuf (ocaml_code start) }
+  | "(*"    { ocaml_comment (Position.get_pos lexbuf) lexbuf; ocaml_code start lexbuf }
+  | "\""    { ocaml_string (Position.get_pos lexbuf) lexbuf; ocaml_code start lexbuf }
+  | "'"     { ocaml_char lexbuf; ocaml_code start lexbuf }
   | "}"     { ACTION }
-  | "{"     { ignore (ocaml_code lexbuf); ocaml_code lexbuf}
-  | eof     { error "Ocaml action not terminated"}
-  | _       { ocaml_code lexbuf }
+  | "{"     { ignore (ocaml_code (Position.get_pos lexbuf) lexbuf); ocaml_code start lexbuf}
+  | eof     { error_at start "Ocaml action not terminated"}
+  | _       { ocaml_code start lexbuf }
 
-and ocaml_string = parse
-  | "\\"? newline  { newline lexbuf ocaml_string }
-  | "\\" _         { ocaml_string lexbuf }
+and ocaml_string start = parse
+  | "\\"? newline  { newline lexbuf (ocaml_string start) }
+  | "\\" _         { ocaml_string start lexbuf }
   | "\""           { () }
-  | eof            { error "Ocaml string not terminated" }
-  | _              { ocaml_string lexbuf }
+  | eof            { error_at start "Ocaml string not terminated" }
+  | _              { ocaml_string start lexbuf }
 
 and ocaml_char = parse
   | "\\"? newline "'"                                                 { new_line lexbuf }
@@ -123,43 +124,42 @@ and ocaml_char = parse
   | "\\x" ['0'-'9' 'a'-'f' 'A'-'F'] ['0'-'9' 'a'-'f' 'A'-'F'] "'"
   | ""                                                                { () }
 
-and pointfree_action = parse
+and pointfree_action start = parse
   | whitespace* (lowercase | uppercase | '`') (identchar | '.')* whitespace* ">"
   | whitespace* '(' op ')' whitespace* ">"
   | whitespace* ">" { POINTFREEACTION }
-  | eof             { error "Point-free action not terminated"}
-  | _ as c          { error (sprintf "illegal character %C" c) }
+  | eof | _         { error_at start "Point-free action not terminated"}
 
-and c_comment = parse
-  | newline { newline lexbuf c_comment  }
+and c_comment start = parse
+  | newline { newline lexbuf (c_comment start) }
   | "*/"    { () }
-  | eof     { error "C-style comment not terminated" }
-  | _       { c_comment lexbuf}
+  | eof     { error_at start "C-style comment not terminated" }
+  | _       { c_comment start lexbuf}
 
 and cpp_comment = parse
   | newline { newline lexbuf token }
   | eof     { EOF }
   | _       { cpp_comment lexbuf }
 
-and ocaml_comment = parse
-  | newline { newline lexbuf ocaml_comment  }
+and ocaml_comment start = parse
+  | newline { newline lexbuf (ocaml_comment start) }
   | "*)"    { () }
-  | "(*"    { ocaml_comment lexbuf; ocaml_comment lexbuf }
-  | "\""    { ocaml_string lexbuf; ocaml_comment lexbuf }
-  | "'"     { ocaml_char lexbuf; ocaml_comment lexbuf }
-  | eof     { error "Ocaml-style comment not terminated" }
-  | _       { ocaml_comment lexbuf}
+  | "(*"    { ocaml_comment (Position.get_pos lexbuf) lexbuf; ocaml_comment start lexbuf }
+  | "\""    { ocaml_string (Position.get_pos lexbuf) lexbuf; ocaml_comment start lexbuf }
+  | "'"     { ocaml_char lexbuf; ocaml_comment start lexbuf }
+  | eof     { error_at start "Ocaml-style comment not terminated" }
+  | _       { ocaml_comment start lexbuf}
 
-and attribute = parse
-  | newline { newline lexbuf attribute }
+and attribute start = parse
+  | newline { newline lexbuf (attribute start) }
   | "]"     { ATTRIBUTE }
-  | "["     { ignore (attribute lexbuf); attribute lexbuf }
-  | "{"     { ignore (ocaml_code lexbuf); attribute lexbuf }
-  | "\""    { ocaml_string lexbuf; attribute lexbuf }
-  | "'"     { ocaml_char lexbuf; attribute lexbuf }
-  | "(*"    { ocaml_comment lexbuf; attribute lexbuf }
-  | eof     { error "Attribute not terminated" }
-  | _       { attribute lexbuf }
+  | "["     { ignore (attribute (Position.get_pos lexbuf) lexbuf); attribute start lexbuf }
+  | "{"     { ignore (ocaml_code (Position.get_pos lexbuf) lexbuf); attribute start lexbuf }
+  | "\""    { ocaml_string (Position.get_pos lexbuf) lexbuf; attribute start lexbuf }
+  | "'"     { ocaml_char lexbuf; attribute start lexbuf }
+  | "(*"    { ocaml_comment (Position.get_pos lexbuf) lexbuf; attribute start lexbuf }
+  | eof     { error_at start "Attribute not terminated" }
+  | _       { attribute start lexbuf }
 
 {
   let init () =

@@ -62,8 +62,8 @@ let parse ((_, lexbuf) as fl) =
     Lexer.init ();
     Parser.specification Lexer.lexer lexbuf
   with
-  | Lexer.LexingError s ->
-      err_loc_lexbuf fl (sprintf "Lexing Error: %s" s);
+  | Lexer.LexingError (pos, s) ->
+      err_loc (fst fl) pos (sprintf "Lexing Error: %s" s);
       exit 1
   | Parser.Error ->
       err_loc_lexbuf fl "Parsing Error";
