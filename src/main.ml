@@ -12,6 +12,12 @@ open Position
 open Format
 open Options
 
+(** Set the margin of a formatter to the {!Options.width} option, and its
+    maximum indentation accordingly so that alternatives stay aligned. *)
+let apply_width fmt =
+  pp_set_margin fmt (if !width = 0 then max_int else !width);
+  pp_set_max_indent fmt (pp_get_margin fmt () - 1)
+
 (** @return
       the lexer buffers, a printer chosen from the according passed options and
       a function to finally close the input and output channels.*)
@@ -21,6 +27,7 @@ let get () =
     if !ifiles = [] then error ();
     let outf = if !ofile = "" then stdout else open_out !ofile in
     let formatter = formatter_of_out_channel outf in
+    (match !mode with Plain _ -> apply_width formatter | _ -> ());
     let formatter', close_package =
       match !pfile with
       | "" -> (formatter, fun () -> ())

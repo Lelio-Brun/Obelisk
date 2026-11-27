@@ -44,8 +44,7 @@ dune install [--prefix <the destination directory>]
 obelisk [ebnf|latex|html] [options] <files>
 ```
 
-If multiple files are specified, Obelisk will output a concatenated result without consistency checks. 
-The user is responsible for avoiding, e.g., name clashes between the several files.
+If multiple files are specified, Obelisk joins them as Menhir does: the definitions of a `%public` rule spread over several files are merged into one rule, and a private rule also defined in another file is renamed after its file (e.g., `a` in _foo.mly_ becomes `foo_a`).
 
 By default, Obelisk defaults to standard output; use `-o <file>` to specify an output file.
 
@@ -119,6 +118,8 @@ By default, the output format is a simple text format close to the BNF syntax.
 You can use the subcommands `ebnf`, `latex` or `html` to get, respectively, an EBNF text output,  LaTeX output, or HTML output.
 
 In default, EBNF, and HTML mode, the option `-noaliases` avoid printing token aliases in the output.
+
+In default and EBNF mode, the option `-width <n>` sets the width at which long productions are wrapped (80 by default); `-width 0` turns wrapping off.
 
 #### EBNF 
 In EBNF mode, parameterized rules are specialized into dedicated regular rules. 

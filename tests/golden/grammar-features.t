@@ -378,3 +378,44 @@ A private rule also defined in another file is renamed after its file.
   <private_2_a> ::= D
   
   
+
+In plain modes, -width sets the line width (default 80, 0 for no wrapping).
+  $ obelisk ebnf -width 40 ../../src/parser.mly | grep -A3 '^old_rule'
+  old_rule ::= flags? ident ATTRIBUTE*
+               parameters_0 COLON
+               optional_bar group (BAR
+               group)* merge_function?
+  $ obelisk ebnf -width 120 ../../src/parser.mly | grep -A1 '^old_rule'
+  old_rule ::= flags? ident ATTRIBUTE* parameters_0 COLON optional_bar group (BAR group)* merge_function? SEMICOLON*
+  
+  $ obelisk ebnf -width 0 ../../src/parser.mly | grep -A1 '^old_rule'
+  old_rule ::= flags? ident ATTRIBUTE* parameters_0 COLON optional_bar group (BAR group)* merge_function? SEMICOLON*
+  
+
+Alternatives stay aligned after a long rule name.
+  $ cat > long-name.mly <<'EOF'
+  > %token AAAAAAAAAA BBBBBBBBBB CCCCCCCCCC DDDDDDDDDD EEEEEEEEEE FFFFFFFFFF
+  > %%
+  > a_rule_with_a_name_long_enough_to_open_its_box_past_column_seventy:
+  >   | AAAAAAAAAA BBBBBBBBBB CCCCCCCCCC DDDDDDDDDD EEEEEEEEEE FFFFFFFFFF {}
+  >   | BBBBBBBBBB {}
+  > EOF
+  $ obelisk -width 120 long-name.mly
+  <a_rule_with_a_name_long_enough_to_open_its_box_past_column_seventy> ::= AAAAAAAAAA BBBBBBBBBB CCCCCCCCCC DDDDDDDDDD
+                                                                           EEEEEEEEEE FFFFFFFFFF
+                                                                         | BBBBBBBBBB
+  
+  
+  $ obelisk -width 0 long-name.mly
+  <a_rule_with_a_name_long_enough_to_open_its_box_past_column_seventy> ::= AAAAAAAAAA BBBBBBBBBB CCCCCCCCCC DDDDDDDDDD EEEEEEEEEE FFFFFFFFFF
+                                                                         | BBBBBBBBBB
+  
+  
+
+The width must be non-negative, and is not an option of the LaTeX and HTML modes.
+  $ obelisk -width -1 long-name.mly 2>&1 | head -1
+  obelisk: -width expects a non-negative integer.
+  $ obelisk latex -width 100 long-name.mly 2>&1 | head -1
+  obelisk: unknown option '-width'.
+  $ obelisk html -width 100 long-name.mly 2>&1 | head -1
+  obelisk: unknown option '-width'.

@@ -48,17 +48,33 @@ let inline = ref false
 (** Do we substitute token aliases? [false] by default. *)
 let no_aliases = ref false
 
-(** Default common command-line options. *)
-let options =
-  ref
-    (Arg.align
-       [
-         ("-o", Arg.Set_string ofile, " Set the output filename");
-         ("-i", Arg.Set inline, " Inline recognized patterns");
-         ( "-noaliases",
-           Arg.Set no_aliases,
-           " Do not substitute token aliases. Has no effect in LaTeX modes." );
-       ])
+(** The maximal line width in plain modes, [0] for no wrapping. *)
+let width = ref 80
+
+(** Command-line options common to all modes. *)
+let common_opt =
+  [
+    ("-o", Arg.Set_string ofile, " Set the output filename");
+    ("-i", Arg.Set inline, " Inline recognized patterns");
+    ( "-noaliases",
+      Arg.Set no_aliases,
+      " Do not substitute token aliases. Has no effect in LaTeX modes." );
+  ]
+
+let set_width n =
+  if n < 0 then raise (Arg.Bad "-width expects a non-negative integer");
+  width := n
+
+(** Plain modes specific options. *)
+let plain_opt =
+  [
+    ( "-width",
+      Arg.Int set_width,
+      " Set the maximal line width (default 80, 0 for no wrapping)" );
+  ]
+
+(** The command-line options of the chosen mode, plain by default. *)
+let options = ref (Arg.align (common_opt @ plain_opt))
 
 (** Specify the plain sub-mode to use. *)
 let set_plainmode m () = mode := Plain m
@@ -114,11 +130,11 @@ let parse_cmd =
   | "latex" when !cpt < 1 ->
       incr cpt;
       set_latexmode Tabular ();
-      options := Arg.align (!options @ latex_opt)
+      options := Arg.align (common_opt @ latex_opt)
   | "html" when !cpt < 1 ->
       incr cpt;
       set_htmlmode CSS ();
-      options := Arg.align (!options @ html_opt)
+      options := Arg.align (common_opt @ html_opt)
   | f -> ifiles := f :: !ifiles
 
 let error () =
