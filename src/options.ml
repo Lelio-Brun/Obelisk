@@ -113,11 +113,22 @@ let html_opt =
       " Do not us CSS content properties" );
   ]
 
+(** The version number, without the leading [v] that [dune subst] keeps from the
+    git tag. *)
+let version =
+  let v = Version.num in
+  if v <> "" && (v.[0] = 'v' || v.[0] = 'V') then
+    String.sub v 1 (String.length v - 1)
+  else v
+
 (** Usage message. *)
 let msg =
-  "Obelisk version %%VERSION_NUM%%\n\
-   Usage: obelisk [ebnf|latex|html] [options] <source>\n\
-  \       obelisk <mode> -help for <mode>-specific help."
+  String.concat "\n"
+    [
+      "Obelisk version " ^ version;
+      "Usage: obelisk [ebnf|latex|html] [options] <source>";
+      "       obelisk <mode> -help for <mode>-specific help.";
+    ]
 
 (** Function called on anonymous arguments. It is used to trigger the LaTeX and
     HTML modes and to get the input file. *)

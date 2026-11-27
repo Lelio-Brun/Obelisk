@@ -6,8 +6,8 @@ It is inspired by [yacc2latex] and is also written in [OCaml] but is aimed at su
 
 ## Installation
 ### Dependencies
-- [OCaml] ≥ 4.08
-- [Dune] ≥ 2.7
+- [OCaml] ≥ 4.14
+- [Dune] ≥ 3.13
 - [Menhir] ≥ 20190613
 - [Re] ≥ 1.7.2
 

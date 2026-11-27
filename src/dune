@@ -11,3 +11,8 @@
 
 (menhir
  (modules parser))
+
+(rule
+ (with-stdout-to
+  version.ml
+  (echo "let num = \"%{version:obelisk}\"\n")))

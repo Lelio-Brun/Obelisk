@@ -1,9 +1,9 @@
-(lang dune 2.7)
+(lang dune 3.13)
 
 (name obelisk)
 (version 0.8.1)
 
-(using menhir 2.0)
+(using menhir 3.0)
 (cram enable)
 (generate_opam_files true)
 
@@ -20,6 +20,6 @@
  (description "Obelisk is a simple tool which produces pretty-printed output from a Menhir parser file (.mly).\n\
                It is inspired from yacc2latex and is also written in OCaml, but is aimed at supporting features from Menhir instead of only those of ocamlyacc.")
  (depends
-  (ocaml (>= 4.08))
+  (ocaml (>= 4.14))
   (menhir (>= "20190613"))
   (re (>= 1.7.2))))
