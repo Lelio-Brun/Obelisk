@@ -72,7 +72,7 @@ let parse ((_, lexbuf) as fl) =
 let () =
   let lexbufs, print, close = get () in
   try
-    let s = map parse lexbufs |> Join.join in
+    let s = combine (map fst lexbufs) (map parse lexbufs) |> Join.join in
     let symbols = Scan.scan s in
     s |> Normalize.normalize
     |> Transform.transform symbols

@@ -278,8 +278,8 @@ Parameters shadow global symbols, including across merged files.
   $ obelisk ../merge1.mly ../merge2.mly
   <foo> ::= epsilon
   
-  <liste(X_0)> ::= A <foo> X_0
-                 | X_0 <X> <liste(X_0)>
+  <liste(X1)> ::= A <foo> X1
+                | X1 <X> <liste(X1)>
   
   <main> ::= <liste(B)>
   
@@ -287,7 +287,7 @@ Parameters shadow global symbols, including across merged files.
   
   
   $ obelisk latex ../merge1.mly ../merge2.mly | grep 'liste{}(' | grep gramdef
-  \liste{}(X\_0)& \gramdef & \A*{} \foo*{} X\_0\\
+  \liste{}(X1)& \gramdef & \A*{} \foo*{} X1\\
   \main{}& \gramdef & \gramfunc{\liste{}(\B*{})}
 
   $ cat > parameter-shadows-token.mly <<'EOF'
@@ -336,5 +336,45 @@ A %public rule defined in several files is a single rule.
   
   liste_0 ::= A foo B
             | B X liste_0
+  
+  
+A private rule also defined in another file is renamed after its file.
+  $ obelisk ../private-and-public-1.mly ../private-and-public-2.mly ../private-and-public-3.mly
+  <a> ::= epsilon
+  
+  <___private_and_public_2_a> ::= C
+  
+  <c> ::= <___private_and_public_2_a>
+  
+  <b> ::= <a> <c>
+  
+  
+
+  $ cat > private-1.mly <<'EOF'
+  > %token C
+  > %%
+  > b: a w(C) {}
+  > a: C {}
+  > w(a): a a {}
+  > EOF
+  $ cat > private-2.mly <<'EOF'
+  > %token D
+  > %%
+  > %public c: a private_2_a {}
+  > a: D {}
+  > private_2_a: D {}
+  > EOF
+  $ obelisk private-1.mly private-2.mly
+  <b> ::= <private_1_a> <w(C)>
+  
+  <private_1_a> ::= C
+  
+  <w(a)> ::= a a
+  
+  <c> ::= <private_2_a1> <private_2_a>
+  
+  <private_2_a1> ::= D
+  
+  <private_2_a> ::= D
   
   
