@@ -23,18 +23,11 @@ let documentclass header =
            @;")
     usepackage ("", "xparse") header
 
-let forall_str p s =
-  let exception Exit in
-  try
-    String.iter (fun c -> if not (p c) then raise Exit) s;
-    true
-  with Exit -> false
-
 let to_roman i =
   let rec conv (i, x) ((d, r) as dr) =
     if i mod d < i then conv (i - d, x ^ r) dr else (i, x)
   in
-  if forall_str (( = ) '0') i then String.map (fun _ -> 'Z') i
+  if String.for_all (( = ) '0') i then String.map (fun _ -> 'Z') i
   else
     List.fold_left conv
       (int_of_string i, "")
@@ -55,15 +48,30 @@ let to_roman i =
       ]
     |> snd
 
+let replace_underscores by s = String.concat by (String.split_on_char '_' s)
+let escape_underscores = replace_underscores "\\_"
+
 let valid x =
-  let roman =
-    Re.Str.global_substitute (Re.Str.regexp "[0-9]+") (fun s ->
-        Re.Str.matched_string s |> to_roman)
+  let roman s =
+    let b = Buffer.create (String.length s) in
+    let digits = Buffer.create 8 in
+    let flush_digits () =
+      if Buffer.length digits > 0 then begin
+        Buffer.add_string b (to_roman (Buffer.contents digits));
+        Buffer.clear digits
+      end
+    in
+    String.iter
+      (function
+        | '0' .. '9' as c -> Buffer.add_char digits c
+        | c ->
+            flush_digits ();
+            Buffer.add_char b c)
+      s;
+    flush_digits ();
+    Buffer.contents b
   in
-  let clear_underscore s =
-    Re.Str.global_replace (Re.Str.regexp "_") "UNDERSCORE" s
-  in
-  x |> roman |> clear_underscore
+  x |> roman |> replace_underscores "UNDERSCORE"
 
 let pre () = valid !prefix
 let command x = pre () ^ valid x
@@ -172,9 +180,7 @@ let print_fun print_params fmt f =
   fprintf fmt "\\%s{%a%t}" (command "gramfunc") (print_comm false) f
     print_params
 
-let print_undef fmt u =
-  fprintf fmt "%s" (Re.Str.global_replace (Re.Str.regexp "_") "\\_" u)
-
+let print_undef fmt u = fprintf fmt "%s" (escape_underscores u)
 let print_param = print_undef
 
 let print_symbol_aux symbols term non_term func undef print_params fmt s =

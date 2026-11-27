@@ -9,7 +9,6 @@ It is inspired by [yacc2latex] and is also written in [OCaml] but is aimed at su
 - [OCaml] ≥ 4.14
 - [Dune] ≥ 3.13
 - [Menhir] ≥ 20190613
-- [Re] ≥ 1.7.2
 
 The Makefile also uses [imagemagick] and [wkhtmltopdf] to build documentation images.
 
@@ -363,7 +362,6 @@ parameters_2 ::= (LPAR (expression (COMMA expression)*)? RPAR)?
 ![HTMLNOCSS](misc/html.png) 
 
 [Menhir]: http://gallium.inria.fr/~fpottier/menhir/
-[Re]: https://github.com/ocaml/ocaml-re/
 [Dune]: https://github.com/ocaml/dune/
 [yacc2latex]: http://www-verimag.imag.fr/~raymond/index.php/yacc2latex/
 [ocamlyacc]: https://caml.inria.fr/pub/docs/manual-ocaml/lexyacc.html#sec307

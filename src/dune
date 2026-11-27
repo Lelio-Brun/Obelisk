@@ -2,8 +2,7 @@
  (name main)
  (public_name obelisk)
  (package obelisk)
- (modules_without_implementation ast helper printer)
- (libraries re))
+ (modules_without_implementation ast helper printer))
 
 (include_subdirs unqualified)
 

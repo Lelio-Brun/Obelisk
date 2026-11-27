@@ -110,28 +110,17 @@ module Symbols : SYMBOLS = struct
         (M.bindings m))
 
   (** See {!SYMBOLS.is_term}. *)
-  let is_term x m =
-    try
-      begin match M.find x m with Terminal -> true | _ -> false
-      end
-    with Not_found -> false
+  let is_term x m = M.find_opt x m = Some Terminal
 
   (** See {!SYMBOLS.is_non_term}. *)
-  let is_non_term x m =
-    try
-      begin match M.find x m with NonTerminal -> true | _ -> false
-      end
-    with Not_found -> false
+  let is_non_term x m = M.find_opt x m = Some NonTerminal
 
   (** See {!SYMBOLS.is_defined}. *)
   let is_defined x m =
-    try
-      begin match M.find x m with
-      | NonTerminal -> Some []
-      | Fun xs -> Some xs
-      | _ -> None
-      end
-    with Not_found -> None
+    match M.find_opt x m with
+    | Some NonTerminal -> Some []
+    | Some (Fun xs) -> Some xs
+    | _ -> None
 
   (** See {!SYMBOLS.is_symbol}. *)
   let is_symbol x m = M.mem x m

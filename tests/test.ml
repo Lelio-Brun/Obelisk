@@ -198,16 +198,14 @@ let syntax () = test_latex Syntax
 let backnaur () = test_latex Backnaur
 
 let write_main () =
-  let oc = open_out main in
-  let fmt = Format.formatter_of_out_channel oc in
-  Format.fprintf fmt
-    "\\documentclass[preview]{standalone}\n\n\
-     \\usepackage{%s}\n\n\
-     \\begin{document}\n\
-     \\include{%s}\n\
-     \\end{document}\n"
-    pkg tmppkg;
-  close_out oc
+  Out_channel.with_open_text main (fun oc ->
+      Printf.fprintf oc
+        "\\documentclass[preview]{standalone}\n\n\
+         \\usepackage{%s}\n\n\
+         \\begin{document}\n\
+         \\include{%s}\n\
+         \\end{document}\n"
+        pkg tmppkg)
 
 let latex () =
   write_main ();
@@ -222,7 +220,7 @@ let html () =
 
 let () =
   exe := Sys.argv.(1);
-  mlys := Re.Str.split (Re.Str.regexp " ") Sys.argv.(2);
+  mlys := List.filter (( <> ) "") (String.split_on_char ' ' Sys.argv.(2));
   width := List.fold_left (fun w s -> max w (String.length s)) 0 !mlys;
   default ();
   html ();

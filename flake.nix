@@ -109,7 +109,6 @@
           strictDeps = true;
 
           nativeBuildInputs = [ ocamlPackages.menhir ];
-          buildInputs = [ ocamlPackages.re ];
 
           doCheck = true;
 

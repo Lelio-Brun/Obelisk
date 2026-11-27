@@ -1,6 +1,6 @@
 (test
  (name test)
- (libraries re unix)
+ (libraries unix)
  (deps
   (glob_files *.mly))
  (action

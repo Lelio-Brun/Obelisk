@@ -1,6 +1,5 @@
 (** Pattern-recognition and inlining. *)
 
-open Lazy
 open ExtendedAst
 
 (** {2 Rewriting} *)
@@ -19,10 +18,9 @@ let subst (xs, p) ys =
 let rec rewrite_actual rws = function
   | Symbol (s, xs) ->
       let xs = List.map (rewrite_actual rws) xs in
-      begin try
-        let rw = Subst.M.find s rws in
-        subst rw xs
-      with Not_found -> Symbol (s, xs)
+      begin match Subst.M.find_opt s rws with
+      | Some rw -> subst rw xs
+      | None -> Symbol (s, xs)
       end
   | Pattern p -> Pattern (map_pattern (rewrite_actual rws) p)
   | Modifier (x, m) -> Modifier (rewrite_actual rws x, m)
@@ -42,13 +40,6 @@ let rewrite rws = List.map (rewrite_rule rws)
 (** {2 Reducing} *)
 
 (** {3 Pattern recognition} *)
-
-(** A lazy "monadic" composition operator for the [option] monad. [compose x y]
-    returns [y] if [x] fails otherwise it returns [x]. *)
-let compose x y = match force x with None -> y | _ -> x
-
-(** An infix notation for {!compose}. *)
-let ( @@ ) = compose
 
 (** Define a recursive equivalence between rules by transitivity.
 
@@ -161,7 +152,9 @@ let is_nonempty_list rules r =
         end
   in
   match r.prods with
-  | [ x; y ] -> lazy (f x y) @@ lazy (f y x) |> force
+  | [ x; y ] ->
+      begin match f x y with None -> f y x | found -> found
+      end
   | _ -> None
 
 (** Decide if the rule is a separated non empty list, that is if it has the
@@ -214,7 +207,9 @@ let is_sep_nonempty_list rules r =
         end
   in
   match r.prods with
-  | [ x; y ] -> lazy (f x y) @@ lazy (f y x) |> force
+  | [ x; y ] ->
+      begin match f x y with None -> f y x | found -> found
+      end
   | _ -> None
 
 (** Decide if the rule is a separated list, that is if it has the following
@@ -259,12 +254,15 @@ let is_option r =
 
 (** Decide if the rule is a standard pattern. *)
 let recognize rules r =
-  lazy (is_list rules r)
-  @@ lazy (is_nonempty_list rules r)
-  @@ lazy (is_sep_nonempty_list rules r)
-  @@ lazy (is_sep_list rules r)
-  @@ lazy (is_option r)
-  |> force
+  List.find_map
+    (fun is -> is rules r)
+    [
+      is_list;
+      is_nonempty_list;
+      is_sep_nonempty_list;
+      is_sep_list;
+      (fun _ -> is_option);
+    ]
 
 (** {3 Rule reducing} *)
 

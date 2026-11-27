@@ -15,7 +15,6 @@ depends: [
   "dune" {>= "3.13"}
   "ocaml" {>= "4.14"}
   "menhir" {>= "20190613"}
-  "re" {>= "1.7.2"}
   "odoc" {with-doc}
 ]
 build: [

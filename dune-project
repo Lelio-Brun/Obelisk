@@ -21,5 +21,4 @@
                It is inspired from yacc2latex and is also written in OCaml, but is aimed at supporting features from Menhir instead of only those of ocamlyacc.")
  (depends
   (ocaml (>= 4.14))
-  (menhir (>= "20190613"))
-  (re (>= 1.7.2))))
+  (menhir (>= "20190613"))))

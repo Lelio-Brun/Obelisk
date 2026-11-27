@@ -18,8 +18,7 @@ let print_header symbols fmt =
         (fun longest d -> if length d > length longest then d else longest)
         ("", []) (Symbols.defined symbols)
     in
-    let max = f ^ params xs in
-    Re.Str.global_replace (Re.Str.regexp "_") "\\_" max
+    escape_underscores (f ^ params xs)
   in
   documentclass (fun fmt ->
       fprintf fmt

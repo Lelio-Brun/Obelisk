@@ -10,9 +10,7 @@ module M = Map.Make (String)
 let rec subst_actual s a =
   let subst_production = List.map (subst_actual s) in
   match a with
-  | Symbol (f, []) ->
-      begin try M.find f s with Not_found -> Symbol (f, [])
-      end
+  | Symbol (f, []) -> Option.value (M.find_opt f s) ~default:a
   | Symbol (f, xs) -> Symbol (f, List.map (subst_actual s) xs)
   | Pattern p -> Pattern (map_pattern (subst_actual s) p)
   | Modifier (x, m) -> Modifier (subst_actual s x, m)

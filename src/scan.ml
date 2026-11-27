@@ -23,10 +23,7 @@ let add_terminal symbols { params; groups; _ } =
         let symbols = fold_left add_terminal_actual symbols ps in
         if
           Symbols.is_defined s symbols = None
-          && String.mapi
-               (fun i c -> if i = 0 then Char.uppercase_ascii c else c)
-               s
-             = s
+          && String.capitalize_ascii s = s
           && ps = []
           && not (List.mem s params)
         then Symbols.def_term s symbols
