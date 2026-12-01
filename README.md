@@ -57,7 +57,7 @@ Once recognized, if the `-i` switch is specified, the rules are deleted, and the
 Without the `-i` flag, only the productions of the recognized rules are replaced, and the total number of rules remains the same.
 
 For example, on these simple rules (from this [file](misc/reco.mly)):
-``` yacc
+``` ocaml
 my_option(X, Y):
   |     {}
   | Y X {}
@@ -123,7 +123,7 @@ In default and EBNF mode, the option `-width <n>` sets the width at which long p
 In EBNF mode, parameterized rules are specialized into dedicated regular rules. 
 On the example above (`obelisk ebnf misc/reco.mly`):
 
-``` bnf
+``` ebnf
 my_rule ::= my_option_0
           | my_list_0
           | my_nonempty_list_0
@@ -144,7 +144,7 @@ my_separated_nonempty_list_1 ::= F (S2 F)*
 ```
 And with the `-i` switch (`obelisk ebnf -i misc/reco.mly`):
 
-``` bnf
+``` ebnf
 my_rule ::= (F E)?
           | E*
           | F+
@@ -270,7 +270,7 @@ Here are the outputs of the different formats obtained by Obelisk from its own [
 
 #### EBNF 
 
-``` bnf
+``` ebnf
 specification ::= rule* EOF
 
 rule ::= old_rule
