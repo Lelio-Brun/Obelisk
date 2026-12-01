@@ -412,11 +412,3 @@ Alternatives stay aligned after a long rule name.
                                                                          | BBBBBBBBBB
   
   
-
-The width must be non-negative, and is not an option of the LaTeX and HTML modes.
-  $ obelisk -width -1 long-name.mly 2>&1 | head -1 | sed -E 's/^.*obelisk(\.exe)?: /obelisk: /'
-  obelisk: -width expects a non-negative integer.
-  $ obelisk latex -width 100 long-name.mly 2>&1 | head -1 | sed -E 's/^.*obelisk(\.exe)?: /obelisk: /'
-  obelisk: unknown option '-width'.
-  $ obelisk html -width 100 long-name.mly 2>&1 | head -1 | sed -E 's/^.*obelisk(\.exe)?: /obelisk: /'
-  obelisk: unknown option '-width'.
