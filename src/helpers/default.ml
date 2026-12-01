@@ -19,7 +19,8 @@ let rule_end fmt = fprintf fmt "@]@;"
 let print_symbol symbols =
   print_symbol_aux symbols (print_string' "<") (print_string' ">")
 
-let opt _ print = enclose print (print_string' "[") (print_string' "]")
+let par e print = if e then box (par e print) else print
+let opt _ print = box (enclose print (print_string' "[") (print_string' "]"))
 let plus e print fmt = fprintf fmt "%t%a" (par e print) print_string "+"
 let star e print fmt = fprintf fmt "%t%a" (par e print) print_string "*"
 

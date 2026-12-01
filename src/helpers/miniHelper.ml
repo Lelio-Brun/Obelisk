@@ -6,6 +6,7 @@ let print_param = print_string
 let production_begin fmt = fprintf fmt "@[<hov 0>"
 let production_end fmt = fprintf fmt "@]"
 let enclose print op cl fmt = fprintf fmt "%t%t%t" op print cl
+let box print fmt = fprintf fmt "@[<hov 1>%t@]" print
 
 let par e print fmt =
   (if e then enclose print (print_string' "(") (print_string' ")") else print)

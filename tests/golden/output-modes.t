@@ -79,8 +79,8 @@
   rule ::= old_rule
          | new_rule
   
-  old_rule ::= flags? ident ATTRIBUTE* parameters_0 COLON optional_bar group (BAR
-               group)* merge_function? SEMICOLON*
+  old_rule ::= flags? ident ATTRIBUTE* parameters_0 COLON optional_bar group
+               (BAR group)* merge_function? SEMICOLON*
   
   flags ::= PUBLIC
           | INLINE

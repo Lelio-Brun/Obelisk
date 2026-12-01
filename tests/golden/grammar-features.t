@@ -380,11 +380,12 @@ A private rule also defined in another file is renamed after its file.
   
 
 In plain modes, -width sets the line width (default 80, 0 for no wrapping).
-  $ obelisk ebnf -width 40 ../../src/parser.mly | grep -A3 '^old_rule'
+  $ obelisk ebnf -width 40 ../../src/parser.mly | grep -A4 '^old_rule'
   old_rule ::= flags? ident ATTRIBUTE*
                parameters_0 COLON
-               optional_bar group (BAR
-               group)* merge_function?
+               optional_bar group
+               (BAR group)*
+               merge_function? SEMICOLON*
   $ obelisk ebnf -width 120 ../../src/parser.mly | grep -A1 '^old_rule'
   old_rule ::= flags? ident ATTRIBUTE* parameters_0 COLON optional_bar group (BAR group)* merge_function? SEMICOLON*
   

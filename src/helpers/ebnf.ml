@@ -13,6 +13,7 @@ let print_rule_name = print_rule_name_with (fun _ -> ()) (fun _ -> ())
 let rule_begin _ = ()
 let rule_end fmt = fprintf fmt "@]@;"
 let print_symbol symbols = print_symbol_aux symbols (fun _ -> ()) (fun _ -> ())
+let par e print = if e then box (par e print) else print
 let opt e print fmt = fprintf fmt "%t%a" (par e print) print_string "?"
 let plus e print fmt = fprintf fmt "%t%a" (par e print) print_string "+"
 let star e print fmt = fprintf fmt "%t%a" (par e print) print_string "*"
