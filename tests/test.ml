@@ -6,7 +6,8 @@ let prefix = "my_prefix42"
 let verbose = ref false
 
 let command cmd =
-  Sys.command (cmd ^ if !verbose then "" else "> /dev/null 2>&1") = 0
+  Sys.command (if !verbose then cmd else cmd ^ " > " ^ Filename.null ^ " 2>&1")
+  = 0
 
 let has_pdflatex = command "command -v pdflatex"
 
@@ -78,21 +79,21 @@ and latexmode = Tabular | Simplebnf | Syntax | Backnaur
 and htmlmode = CSS | NoCSS
 
 let flags_of_mode with_pkg = function
-  | Default -> ""
+  | Default -> []
   | Latex m ->
-      Format.sprintf "latex -%s -prefix %s %s"
+      [
+        "latex";
         begin match m with
-        | Tabular -> "tabular"
-        | Simplebnf -> "simplebnf"
-        | Syntax -> "syntax"
-        | Backnaur -> "backnaur"
-        end
-        prefix
-        (if with_pkg then Format.sprintf "-package %s" pkg else "")
-  | Html m ->
-      Format.sprintf "html -%s"
-        begin match m with CSS -> "css" | NoCSS -> "nocss"
-        end
+        | Tabular -> "-tabular"
+        | Simplebnf -> "-simplebnf"
+        | Syntax -> "-syntax"
+        | Backnaur -> "-backnaur"
+        end;
+        "-prefix";
+        prefix;
+      ]
+      @ if with_pkg then [ "-package"; pkg ] else []
+  | Html m -> [ "html"; (match m with CSS -> "-css" | NoCSS -> "-nocss") ]
 
 let is_latex = function Latex _ -> true | _ -> false
 let is_html = function Html _ -> true | _ -> false
@@ -113,10 +114,9 @@ let exec mode with_pkg f =
     Format.printf fmt f (if with_pkg then " (package mode)" else "") ko
   in
   let cmd =
-    Format.sprintf "%s %s -o %s %s" !exe
-      (flags_of_mode with_pkg mode)
-      (if with_pkg then tmppkg ^ ".tex" else tmp)
-      f
+    Filename.quote_command !exe
+      (flags_of_mode with_pkg mode
+      @ [ "-o"; (if with_pkg then tmppkg ^ ".tex" else tmp); f ])
   in
   if command cmd then
     begin if is_latex mode && has_pdflatex then

@@ -27,10 +27,18 @@ jobs:
         include:
           - os: macos-latest
             ocaml-compiler: "5"
+          - os: windows-latest
+            ocaml-compiler: "5"
 
     runs-on: ${{ matrix.os }}
 
     steps:
+      # CRLF line endings would break the cram tests' expected outputs.
+      - if: runner.os == 'Windows'
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.eol lf
+
       - uses: actions/checkout@v7
 
       - uses: ocaml/setup-ocaml@v3
