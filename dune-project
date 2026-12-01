@@ -1,7 +1,7 @@
 (lang dune 3.13)
 
 (name obelisk)
-(version 0.9.0)
+(version 0.9.1)
 
 (using menhir 3.0)
 (cram enable)

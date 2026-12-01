@@ -1,3 +1,6 @@
+## v0.9.1 - 2026-12-01
+- fix the test suite on Windows
+
 ## v0.9.0 - 2026-12-01
 - join multiple files the way Menhir does: the definitions of a `%public` rule spread over several files are merged, and a private rule also defined in another file is renamed after its file
 - add a `-width <n>` option in default and EBNF modes to set the line width (80 by default, `0` disables wrapping) ([#19](https://github.com/Lelio-Brun/Obelisk/issues/19))
