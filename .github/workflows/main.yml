@@ -1,35 +1,92 @@
 name: Build and test
 
 on:
-  - pull_request
-  - push
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     strategy:
       fail-fast: false
       matrix:
+        os:
+          - ubuntu-latest
         ocaml-compiler:
+          - "4.14"
           - "5"
-          - "4"
-          - "4.08"
+        include:
+          - os: macos-latest
+            ocaml-compiler: "5"
 
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Install LaTeX
-        run: |
-          sudo apt-get update
-          sudo apt-get install texlive texlive-latex-extra texlive-science
+      - uses: actions/checkout@v7
 
-      - name: Checkout tree
-        uses: actions/checkout@v6
-
-      - name: Set-up OCaml
-        uses: ocaml/setup-ocaml@v3
+      - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
 
       - run: opam install . --deps-only --with-test
       - run: opam exec -- dune build
       - run: opam exec -- dune runtest
+
+  lower-bounds:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "4.14"
+
+      # The solver and criteria opam-repo-ci uses to pick the oldest allowed
+      # versions of the dependencies.
+      - run: opam option solver=builtin-0install
+      - run: opam install . --deps-only --with-test
+        env:
+          OPAMCRITERIA: +removed,+count[version-lag,solution]
+          OPAMFIXUPCRITERIA: +removed,+count[version-lag,solution]
+          OPAMUPGRADECRITERIA: +removed,+count[version-lag,solution]
+      - run: opam list
+      - run: opam exec -- dune build
+      - run: opam exec -- dune runtest
+
+  lint-opam:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: "5"
+
+      - uses: ocaml/setup-ocaml/lint-opam@v3
+
+  nix:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix flake check -L
+
+  full-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+      - run: nix build -L .#full-tests

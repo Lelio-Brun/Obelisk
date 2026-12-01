@@ -115,6 +115,18 @@
           meta.mainProgram = "obelisk";
         };
 
+        # Kept out of `checks`: compiling every test grammar with pdflatex is long
+        packages.full-tests = self.packages.${system}.default.overrideAttrs (old: {
+          nativeCheckInputs = (old.nativeCheckInputs or [ ]) ++ [
+            latexTestDeps
+            pkgs.html-tidy
+          ];
+          # pdflatex generates missing fonts under $HOME, unwritable in the sandbox.
+          preCheck = (old.preCheck or "") + ''
+            export HOME=$(mktemp -d)
+          '';
+        });
+
         devShells.default = pkgs.mkShell {
           name = "obelisk-shell";
           inputsFrom = [ self.packages.${system}.default ];
