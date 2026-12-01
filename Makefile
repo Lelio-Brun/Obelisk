@@ -26,7 +26,7 @@ publish:
 	pdflatex -interaction batchmode $<
 
 %.png: %.pdf
-	@magick -quiet -density 150 $< -format png $(MISC)/$@
+	@magick -quiet -density 150 $< -background white -alpha remove -alpha off -format png $(MISC)/$@
 	@rm -f $*.tex $< $*.aux $*.log
 
 latex: $(IMAGES:%=%.png)

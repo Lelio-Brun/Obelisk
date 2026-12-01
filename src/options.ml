@@ -110,7 +110,7 @@ let html_opt =
       " Use CSS content properties (default)" );
     ( "-nocss",
       Arg.Unit (set_htmlmode NoCSS),
-      " Do not us CSS content properties" );
+      " Do not use CSS content properties" );
   ]
 
 (** The version number, without the leading [v] that [dune subst] keeps from the

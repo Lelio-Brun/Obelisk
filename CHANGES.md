@@ -1,3 +1,24 @@
+## v0.9.0 - 2026-12-01
+- join multiple files the way Menhir does: the definitions of a `%public` rule spread over several files are merged, and a private rule also defined in another file is renamed after its file
+- add a `-width <n>` option in default and EBNF modes to set the line width (80 by default, `0` disables wrapping) ([#19](https://github.com/Lelio-Brun/Obelisk/issues/19))
+- better line wrapping in default and EBNF modes: avoid breaking lines inside parenthesized or bracketed groups
+- support `%merge` functions
+- support attributes wherever Menhir accepts them
+- support multi-line token aliases and sync the parsing of aliases with Menhir
+- support standard library rules within anonymous rules
+- fix the lexing of character literals and of special characters in attributes
+- report lexing errors with positions, following the OCaml/Menhir conventions
+- LaTeX: switch the `-tabular` mode from `tabu` to `tabularray`
+- LaTeX: the grammar environment name now uses the `-prefix`
+- LaTeX: compiling stops with an error naming the already defined command when a generated command clashes with an existing one
+- LaTeX: fix escaping, the renaming of commands starting with `end`, the redefinition of `or-sym` in `simplebnf` mode, and a bug in `syntax` mode
+- HTML: escape special characters
+- EBNF: fix name collisions in the specialization of parameterized rules, and reject LaTeX options
+- fix parenthesizing in sequences and parameter shadowing in parameterized rules; token aliases always take priority
+- require OCaml ≥ 4.14 and Dune ≥ 3.13
+- drop the `re` dependency
+- development: Nix flake, `ocamlformat`, golden tests, and updated CI (including lower bounds of dependencies)
+
 ## v0.8.1 - 2025-03-24
 - support attributes in semantic actions to comply with Menhir v20231231 ([#15](https://github.com/Lelio-Brun/Obelisk/issues/15)) 
 

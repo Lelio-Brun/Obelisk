@@ -10,7 +10,7 @@ It is inspired by [yacc2latex] and is also written in [OCaml] but is aimed at su
 - [Dune] ≥ 3.13
 - [Menhir] ≥ 20190613
 
-The Makefile also uses [imagemagick] and [wkhtmltopdf] to build documentation images.
+The Makefile also uses [imagemagick] (with [Ghostscript]) and [wkhtmltopdf] to build documentation images.
 
 In addition to the package [xparse], which is used to define starred commands, here is a summary of package dependencies for the different LaTeX modes: 
 
@@ -26,7 +26,7 @@ opam install obelisk
 ```
 
 ### Manual installation
-`git clone` to clone the Obelisk repository,y, then type:
+`git clone` to clone the Obelisk repository, then type:
 ```
 dune build
 ```
@@ -57,7 +57,7 @@ Once recognized, if the `-i` switch is specified, the rules are deleted, and the
 Without the `-i` flag, only the productions of the recognized rules are replaced, and the total number of rules remains the same.
 
 For example, on these simple rules (from this [file](misc/reco.mly)):
-```
+``` yacc
 my_option(X, Y):
   |     {}
   | Y X {}
@@ -105,7 +105,7 @@ Obelisk (`obelisk misc/reco.mly`) outputs:
 ```
 And with the `-i` switch (`obelisk -i misc/reco.mly`):
 ```
-<my_rule> ::= [F E]  
+<my_rule> ::= [F E]
             | E*
             | F+
             | E (S1 E)*
@@ -116,15 +116,14 @@ And with the `-i` switch (`obelisk -i misc/reco.mly`):
 By default, the output format is a simple text format close to the BNF syntax.
 You can use the subcommands `ebnf`, `latex` or `html` to get, respectively, an EBNF text output,  LaTeX output, or HTML output.
 
-In default, EBNF, and HTML mode, the option `-noaliases` avoid printing token aliases in the output.
-
+In default, EBNF, and HTML mode, the option `-noaliases` avoids printing token aliases in the output.
 In default and EBNF mode, the option `-width <n>` sets the width at which long productions are wrapped (80 by default); `-width 0` turns wrapping off.
 
 #### EBNF 
 In EBNF mode, parameterized rules are specialized into dedicated regular rules. 
 On the example above (`obelisk ebnf misc/reco.mly`):
 
-```
+``` bnf
 my_rule ::= my_option_0
           | my_list_0
           | my_nonempty_list_0
@@ -133,20 +132,20 @@ my_rule ::= my_option_0
 
 my_option_0 ::= (F E)?
 
+my_list_0 ::= E*
+
 my_nonempty_list_0 ::= F+
-
-my_separated_nonempty_list_1 ::= F (S2 F)*
-
-my_separated_list_0 ::= (F (S2 F)*)?
 
 my_separated_nonempty_list_0 ::= E (S1 E)*
 
-my_list_0 ::= E*
+my_separated_list_0 ::= (F (S2 F)*)?
+
+my_separated_nonempty_list_1 ::= F (S2 F)*
 ```
 And with the `-i` switch (`obelisk ebnf -i misc/reco.mly`):
 
-```
-my_rule ::= (F E)?   
+``` bnf
+my_rule ::= (F E)?
           | E*
           | F+
           | E (S1 E)*
@@ -182,7 +181,7 @@ These two files are then intended to be included in a user-provided main LaTeX f
 \end{document}
 ```
 
-To avoid name clashes, in particular when using the `-package` option and, e.g., importing multiple grammars with the same LaTeX command names, or in the case where one of the syntax construction names matches one already defined LaTeX macro, you can specify a common prefix for the commands with the option `-prefix <myprefix>`.
+To avoid name clashes, in particular when using the `-package` option and, e.g., importing multiple grammars with the same LaTeX command names, or in the case where one of the syntax construction names matches one already defined LaTeX macro, you can specify a common prefix for the commands and the grammar environment with the option `-prefix <myprefix>`.
 When such a clash happens, compiling the output stops with an error naming the already defined command.
 
 #### HTML
@@ -192,7 +191,7 @@ Still, some symbols are not treated as content and, for example, are not copy-pa
 Use the `-nocss` option to turn off the use of such properties.
 
 ### Example
-Here are the outputs of the different formats obtained by Obelisk from its own [parser](src/parser. my).
+Here are the outputs of the different formats obtained by Obelisk from its own [parser](src/parser.mly).
 
 #### Default
 ```
@@ -202,7 +201,8 @@ Here are the outputs of the different formats obtained by Obelisk from its own [
          | <new_rule>
 
 <old_rule> ::= [<flags>] <ident> ATTRIBUTE* <parameters(<ident>)> COLON
-               <optional_bar> <group> (BAR <group>)* SEMICOLON*
+               <optional_bar> <group> (BAR <group>)* [<merge_function>]
+               SEMICOLON*
 
 <flags> ::= PUBLIC
           | INLINE
@@ -211,7 +211,7 @@ Here are the outputs of the different formats obtained by Obelisk from its own [
 
 <optional_bar> ::= [BAR]
 
-<group> ::= <production> (BAR <production>)* ACTION [<precedence>]
+<group> ::= <production> (BAR <production>)* ACTION [<precedence>] ATTRIBUTE*
 
 <production> ::= <producer>* [<precedence>]
 
@@ -226,7 +226,7 @@ Here are the outputs of the different formats obtained by Obelisk from its own [
                | <group> (BAR <group>)*
 
 <new_rule> ::= [PUBLIC] LET LID ATTRIBUTE* <parameters(<ident>)> <binder>
-               <expression>
+               <expression> [<merge_function>]
 
 <binder> ::= COLONEQ
            | EQEQ
@@ -238,12 +238,12 @@ Here are the outputs of the different formats obtained by Obelisk from its own [
                    | <symbol_expression>
                    | <action_expression>
 
-<symbol_expression> ::= <ident> <parameters(<expression>)>
-                      | <symbol_expression> <modifier>
+<symbol_expression> ::= <ident> <parameters(<expression>)> ATTRIBUTE*
+                      | <symbol_expression> <modifier> ATTRIBUTE*
 
-<action_expression> ::= <action>
-                      | <action> <precedence>
-                      | <precedence> <action>
+<action_expression> ::= <action> ATTRIBUTE*
+                      | <action> <precedence> ATTRIBUTE*
+                      | <precedence> <action> ATTRIBUTE*
 
 <action> ::= ACTION
            | POINTFREEACTION
@@ -257,6 +257,8 @@ Here are the outputs of the different formats obtained by Obelisk from its own [
              | PLUS
              | STAR
 
+<merge_function> ::= MERGE ACTION
+
 <precedence> ::= PREC <ident>
 
 <parameters(X)> ::= [LPAR [X (COMMA X)*] RPAR]
@@ -268,14 +270,14 @@ Here are the outputs of the different formats obtained by Obelisk from its own [
 
 #### EBNF 
 
-```
+``` bnf
 specification ::= rule* EOF
 
 rule ::= old_rule
        | new_rule
 
 old_rule ::= flags? ident ATTRIBUTE* parameters_0 COLON optional_bar group
-             (BAR group)* SEMICOLON*
+             (BAR group)* merge_function? SEMICOLON*
 
 flags ::= PUBLIC
         | INLINE
@@ -284,7 +286,7 @@ flags ::= PUBLIC
 
 optional_bar ::= BAR?
 
-group ::= production (BAR production)* ACTION precedence?
+group ::= production (BAR production)* ACTION precedence? ATTRIBUTE*
 
 production ::= producer* precedence?
 
@@ -296,6 +298,7 @@ lax_actual ::= generic_actual_0
              | group (BAR group)*
 
 new_rule ::= PUBLIC? LET LID ATTRIBUTE* parameters_0 binder expression
+             merge_function?
 
 binder ::= COLONEQ
          | EQEQ
@@ -306,12 +309,12 @@ seq_expression ::= (pattern EQ)? symbol_expression SEMICOLON seq_expression
                  | symbol_expression
                  | action_expression
 
-symbol_expression ::= ident parameters_2
-                    | symbol_expression modifier
+symbol_expression ::= ident parameters_2 ATTRIBUTE*
+                    | symbol_expression modifier ATTRIBUTE*
 
-action_expression ::= action
-                    | action precedence
-                    | precedence action
+action_expression ::= action ATTRIBUTE*
+                    | action precedence ATTRIBUTE*
+                    | precedence action ATTRIBUTE*
 
 action ::= ACTION
          | POINTFREEACTION
@@ -325,18 +328,20 @@ modifier ::= OPT
            | PLUS
            | STAR
 
+merge_function ::= MERGE ACTION
+
 precedence ::= PREC ident
 
 ident ::= UID
         | LID
         | QID
 
+parameters_0 ::= (LPAR (ident (COMMA ident)*)? RPAR)?
+
 generic_actual_0 ::= ident parameters_1
                    | actual modifier
 
 parameters_1 ::= (LPAR (lax_actual (COMMA lax_actual)*)? RPAR)?
-
-parameters_0 ::= (LPAR (ident (COMMA ident)*)? RPAR)?
 
 parameters_2 ::= (LPAR (expression (COMMA expression)*)? RPAR)?
 ```
@@ -363,12 +368,13 @@ parameters_2 ::= (LPAR (expression (COMMA expression)*)? RPAR)?
 
 [Menhir]: http://gallium.inria.fr/~fpottier/menhir/
 [Dune]: https://github.com/ocaml/dune/
-[yacc2latex]: http://www-verimag.imag.fr/~raymond/index.php/yacc2latex/
+[yacc2latex]: https://www-verimag.imag.fr/~raymond/home/tools/yacc2latex/
 [ocamlyacc]: https://caml.inria.fr/pub/docs/manual-ocaml/lexyacc.html#sec307
 [OCaml]: http://ocaml.org/
 [OPAM]: http://opam.ocaml.org/
 [wkhtmltopdf]: https://wkhtmltopdf.org/
-[imagemagick]: http://www.imagemagick.org/script/index.php
+[imagemagick]: https://imagemagick.org/ 
+[Ghostscript]: https://www.ghostscript.com/
 [xparse]: https://ctan.org/pkg/xparse
 [tabularray]: https://www.ctan.org/pkg/tabularray
 [mdwtools]: https://www.ctan.org/pkg/mdwtools
